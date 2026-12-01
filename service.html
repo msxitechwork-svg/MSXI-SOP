@@ -1974,6 +1974,64 @@ html.sfx-lock{overflow:hidden}
 .jx-chapter .jx-pager .jx-pager-next{grid-column:2;grid-row:1;margin-left:0;padding:20px 24px}
 @media (max-width:700px){.jx-chapter .jx-pager{grid-template-columns:1fr}.jx-chapter .jx-pager .jx-pager-next{grid-column:1;grid-row:auto}}
 .sfx2 .fx-tag{width:auto!important;min-width:0;padding:0 9px}
+
+/* Voice walkthrough: Chapter Walkthrough button + Flow-level Voice process button + Floating Player */
+.ch-head-tools{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
+.ch-walk-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--jx-ink);color:#fff;border:1px solid var(--jx-ink);border-radius:999px;
+  padding:7px 18px 7px 9px;cursor:pointer;font:inherit;text-align:left;
+  transition:background .15s ease,transform .15s ease,box-shadow .15s ease;
+  box-shadow:0 3px 12px rgba(17,17,19,.12);
+}
+.ch-walk-btn:hover{background:var(--jx-text);transform:translateY(-1px);box-shadow:0 6px 18px rgba(17,17,19,.2)}
+.ch-walk-btn:focus-visible{outline:2px solid var(--jx-ink);outline-offset:3px}
+.ch-walk-btn.is-active{background:#164e39;border-color:#164e39;box-shadow:0 0 0 3px rgba(22,78,57,.25)}
+.ch-walk-ico{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--jx-ink);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.ch-walk-ico svg{width:14px;height:14px;fill:currentColor}
+.ch-walk-tx{display:flex;flex-direction:column;line-height:1.2}
+.ch-walk-h{font-size:13.5px;font-weight:700;letter-spacing:-0.01em;display:flex;align-items:center;gap:6px}
+.ch-walk-badge{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:rgba(255,255,255,.2);padding:2px 6px;border-radius:4px}
+.ch-walk-sub{font-size:11px;color:rgba(255,255,255,.75);font-weight:450}
+
+.sfx-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.sfx-head-row .sfx-t{margin:0}
+.lg-i.vw-btn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font:inherit;font-size:13px;font-weight:650;color:#fff;background:var(--jx-ink);border:1px solid var(--jx-ink);padding:6px 16px 6px 8px;border-radius:999px;transition:background .15s ease,transform .1s ease}
+.lg-i.vw-btn:hover{background:var(--jx-text);transform:translateY(-1px)}
+.lg-i.vw-btn:focus-visible{outline:2px solid var(--jx-ink);outline-offset:2px}
+.lg-i.vw-btn.is-active{background:#164e39;border-color:#164e39}
+.vw-btn .lg-c{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--jx-ink);box-shadow:none}
+.vw-btn .lg-c svg{width:12px;height:12px;fill:currentColor;stroke:none}
+
+.vw-player{position:fixed;left:50%;bottom:calc(18px + var(--jx-tab-h, 0px));z-index:110;width:min(660px,calc(100vw - 32px));transform:translate(-50%,24px);opacity:0;visibility:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:12px 14px 14px 18px;border-radius:20px;background:var(--jx-ink);color:#fff;box-shadow:0 18px 40px -14px rgba(17,17,19,.6);
+  transition:opacity .28s var(--jx-ease,ease),transform .35s var(--jx-ease,ease),visibility 0s linear .35s}
+.vw-player.is-on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .28s var(--jx-ease,ease),transform .35s var(--jx-ease,ease)}
+.vw-meta{min-width:0}
+.vw-k{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B4B4B8;display:flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-badge{background:rgba(255,255,255,.18);color:#fff;padding:2px 7px;border-radius:999px;font-size:9.5px;letter-spacing:.03em;flex-shrink:0}
+.vw-t{margin:3px 0 0;font-size:14px;font-weight:650;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-s{margin:2px 0 0;font-size:12px;color:#B4B4B8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-ctl{display:flex;align-items:center;gap:4px}
+.vw-ctl button{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 8px;border:0;border-radius:999px;background:transparent;color:#fff;font:700 12px/1 inherit;cursor:pointer;transition:background .15s ease}
+.vw-ctl button:hover{background:rgba(255,255,255,.14)}
+.vw-ctl button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.vw-ctl button:disabled{opacity:.35;cursor:default;background:transparent}
+.vw-ctl svg{width:16px;height:16px;fill:currentColor;pointer-events:none}
+.vw-ctl .vw-pp{width:42px;height:42px;background:#fff;color:var(--jx-ink)}
+.vw-ctl .vw-pp:hover{background:#E4E4E2}
+.vw-bar{grid-column:1/-1;height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.vw-bar i{display:block;height:100%;width:0;background:#fff;transition:width .2s linear}
+
+.nd.is-narrating,.nd.dec.is-narrating>span{animation:none!important}
+.st.is-narrating{border-left:0!important;box-shadow:none!important;background:rgba(17,17,19,.07)}
+html.vw-open .svc-split.is-stack .split-std{bottom:108px}
+@media (max-width:640px){
+  .vw-player{width:calc(100vw - 20px);padding:10px 10px 12px 14px}
+  .vw-ctl .vw-sp{display:none}
+}
+@media (prefers-reduced-motion:reduce){.vw-player,.vw-player.is-on{transition:none}}
+@media print{.ch-walk-btn,.vw-btn,.vw-player{display:none!important}}
 /* ---- Complete Process Pathway (home) ---- */
 .pp{margin:30px 0 6px;position:relative}
 .pp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 14px}
@@ -2110,7 +2168,1904 @@ html.sfx-lock{overflow:hidden}
 <nav class="jx-tabbar" aria-label="Primary">
 <button type="button" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</button>
 <button type="button" data-action="open-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Contents</button>
-<button type="button" data-action="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>Search</button></nav><script>(function(){
+<button type="button" data-action="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>Search</button></nav><script>window.__SVC_WALK__={
+ "CH_INFO": {
+  "ch1": {
+   "id": "ch1",
+   "kicker": "Chapter 1",
+   "name": "Post Sales Handover and Service Introduction",
+   "overviewFile": "ch1-overview",
+   "flows": [
+    "sf11"
+   ]
+  },
+  "ch2": {
+   "id": "ch2",
+   "kicker": "Chapter 2",
+   "name": "Service Welcome Call",
+   "overviewFile": "ch2-overview",
+   "flows": [
+    "sf21"
+   ]
+  },
+  "ch3": {
+   "id": "ch3",
+   "kicker": "Chapter 3",
+   "name": "Know Your Drive/ JSW DriveConnect(JSW to confirm)",
+   "overviewFile": "ch3-overview",
+   "flows": [
+    "sf31"
+   ]
+  },
+  "ch4": {
+   "id": "ch4",
+   "kicker": "Chapter 4",
+   "name": "Service Due Reminder & Appointment Booking",
+   "overviewFile": "ch4-overview",
+   "flows": [
+    "sf41",
+    "sf42",
+    "sf43"
+   ]
+  },
+  "ch5": {
+   "id": "ch5",
+   "kicker": "Chapter 5",
+   "name": "Appointment Changes & Rescheduling",
+   "overviewFile": "ch5-overview",
+   "flows": [
+    "sf51"
+   ]
+  },
+  "ch6": {
+   "id": "ch6",
+   "kicker": "Chapter 6",
+   "name": "Vehicle Pick-up & Drop",
+   "overviewFile": "ch6-overview",
+   "flows": [
+    "sf61",
+    "sf62"
+   ]
+  },
+  "ch7": {
+   "id": "ch7",
+   "kicker": "Chapter 7",
+   "name": "Non-Contactable Customers Process",
+   "overviewFile": "ch7-overview",
+   "flows": [
+    "sf71"
+   ]
+  },
+  "ch8": {
+   "id": "ch8",
+   "kicker": "Chapter 8",
+   "name": "Gate Arrival — Self driven / RSA / Pick up",
+   "overviewFile": "ch8-overview",
+   "flows": [
+    "sf81"
+   ]
+  },
+  "ch9": {
+   "id": "ch9",
+   "kicker": "Chapter 9",
+   "name": "Customer Reception at Workshop (With or Without appointment)",
+   "overviewFile": "ch9-overview",
+   "flows": [
+    "sf91",
+    "sf92"
+   ]
+  }
+ },
+ "WT": {
+  "sf11": {
+   "flow": "sf11",
+   "title": "Chapter 1: Service Introduction and Post Sales Handover",
+   "chapter": "Chapter 1",
+   "items": [
+    {
+     "key": "intro",
+     "file": "sf11-intro",
+     "label": "Overview",
+     "sub": "Chapter 1 · Chapter 1: Service Introduction and Post Sales Handover"
+    },
+    {
+     "key": "1",
+     "file": "sf11-1",
+     "label": "1 · Start: Delivery of new car to the customer",
+     "sub": "Start / End"
+    },
+    {
+     "key": "2",
+     "file": "sf11-2",
+     "label": "2 · Is the dealership 3S?",
+     "sub": "Question – follow Yes or No"
+    },
+    {
+     "key": "b7",
+     "file": "sf11-b7",
+     "label": "Service CRM validates the list of vehicles delivered (based on gate pass issued)",
+     "sub": "Physical process step"
+    },
+    {
+     "key": "b8",
+     "file": "sf11-b8",
+     "label": "Sales Consultant introduces the customer to the Service CRM",
+     "sub": "Physical process step"
+    },
+    {
+     "key": "b9",
+     "file": "sf11-b9",
+     "label": "Service CRM makes the introduction call, welcomes the customer to the JSW family, shares the relevant service team’s contact details and escalation matrix and the video showcasing the important facilities available in the workshop, and explains the periodic maintenance schedule, booking channels, RSA and warranty policies (video call only with the customer’s permission, at a pre-appointed time)",
+     "sub": "Physical process step"
+    },
+    {
+     "key": "b10",
+     "file": "sf11-b10",
+     "label": "Is the Service CRM available on the day of delivery?",
+     "sub": "Question – follow Yes or No"
+    },
+    {
+     "key": "b11",
+     "file": "sf11-b11",
+     "label": "Service CRM welcomes the customer, gives a guided workshop walkaround (as per customer preference) and explains the periodic maintenance schedule, booking channels, RSA and warranty policies",
+     "sub": "Physical process step"
+    },
+    {
+     "key": "b12",
+     "file": "sf11-b12",
+     "label": "Sales Consultant schedules an introduction/callback from Service Manager/Service GM to the customer, and he would also share the relevant service team’s contact details/contact cards and escalation matrix",
+     "sub": "Physical process step"
+    },
+    {
+     "key": "b13",
+     "file": "sf11-b13",
+     "label": "Call connected with customer?",
+     "sub": "Question – follow Yes or No"
+    },
+    {
+     "key": "b15",
+     "file": "sf11-b15",
+     "label": "Service CRM marks the customer as “Not contactable” and closes the task in SF",
+     "sub": "DMS process step"
+    },
+    {
+     "key": "b17",
+     "file": "sf11-b17",
+     "label": "Service Manager / Service GM welcomes the customer, gives a guided workshop walkaround (as per customer preference) and explains the periodic maintenance schedule, booking channels, RSA and warranty policies",
+     "sub": "Physical process step"
+    },
+    {
+     "key": "b18",
+     "file": "sf11-b18",
+     "label": "End of Service Introduction",
+     "sub": "Start / End"
+    },
+    {
+     "key": "b19",
+     "file": "sf11-b19",
+     "label": "Service CRM marks the customer as “Completed” and closes the task in SF",
+     "sub": "DMS process step"
+    },
+    {
+     "key": "b21",
+     "file": "sf11-b21",
+     "label": "End",
+     "sub": "Start / End"
+    }
+   ]
+  },
+  "sf21": {
+   "flow": "sf21",
+   "title": "Chapter 2: Service Welcome Call",
+   "chapter": "Chapter 2",
+   "items": [
+    {
+     "key": "intro",
+     "file": "sf21-intro",
+     "label": "Overview",
+     "sub": "Chapter 2 · Chapter 2: Service Welcome Call"
+    },
+    {
+     "key": "1",
+     "file": "sf21-1",
+     "label": "1 · Start: Welcome Call list generated on Day n+7",
+     "sub": "WELCOME CALL – Service CRE · Start / End"
+    },
+    {
+     "key": "2",
+     "file": "sf21-2",
+     "label": "2 · Service introduction already completed?",
+     "sub": "WELCOME CALL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "3",
+     "file": "sf21-3",
+     "label": "3 · Reviews the assigned Welcome Call list (for customers who missed the service introduction on the day of delivery) on the n +7th day where n= day of delivery. Confirms the actual date of delivery based vehicle gate pass and not invoicing",
+     "sub": "WELCOME CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "4",
+     "file": "sf21-4",
+     "label": "4 · Before calling, confirms with Sales CRM that any adverse feedback from post-sales interactions has been resolved, and places the call only after resolution",
+     "sub": "WELCOME CALL – Service CRE · Physical process step"
+    },
+    {
+     "key": "5",
+     "file": "sf21-5",
+     "label": "5 · Call answered?",
+     "sub": "WELCOME CALL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "6",
+     "file": "sf21-6",
+     "label": "6 · Warmly greets the customer, congratulates them on their purchase and welcomes them to the JSW family",
+     "sub": "WELCOME CALL – Service CRE · Physical process step"
+    },
+    {
+     "key": "7",
+     "file": "sf21-7",
+     "label": "7 · Captures the customer’s initial ownership feedback and satisfaction",
+     "sub": "WELCOME CALL – Service CRE · Physical process step"
+    },
+    {
+     "key": "8",
+     "file": "sf21-8",
+     "label": "8 · Explains the importance of the first service and its due date, and verifies charger installation, where applicable",
+     "sub": "WELCOME CALL – Service CRE · Physical process step"
+    },
+    {
+     "key": "9",
+     "file": "sf21-9",
+     "label": "9 · Assures continued support and shares the dealership’s service contact details",
+     "sub": "WELCOME CALL – Service CRE · Physical process step"
+    },
+    {
+     "key": "10",
+     "file": "sf21-10",
+     "label": "10 · Adverse complaint raised?",
+     "sub": "WELCOME CALL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "11",
+     "file": "sf21-11",
+     "label": "11 · Marks “Contacted Status: Yes” on a successful call and updates the Welcome Call status to “Completed”",
+     "sub": "WELCOME CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "b25",
+     "file": "sf21-b25",
+     "label": "End of Welcome Call",
+     "sub": "WELCOME CALL – Service CRE · Start / End"
+    },
+    {
+     "key": "2.1",
+     "file": "sf21-2-1",
+     "label": "2.1 · Customer is marked “Not Applicable” and excluded from the Welcome Call list",
+     "sub": "NOT ANSWERED – Service CRE · DMS process step"
+    },
+    {
+     "key": "b3",
+     "file": "sf21-b3",
+     "label": "End",
+     "sub": "NOT ANSWERED – Service CRE · Start / End"
+    },
+    {
+     "key": "5.1",
+     "file": "sf21-5-1",
+     "label": "5.1 · Marks “Contacted Status: No” with the last follow-up date when the customer cannot be reached, triggering the “Attempted Reach out” notification",
+     "sub": "NOT ANSWERED – Service CRE · DMS process step"
+    },
+    {
+     "key": "5.2",
+     "file": "sf21-5-2",
+     "label": "5.2 · Customer shares a preferred callback time?",
+     "sub": "NOT ANSWERED – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "5.3",
+     "file": "sf21-5-3",
+     "label": "5.3 · Updates the existing case with the customer’s preferred callback date and time",
+     "sub": "NOT ANSWERED – Service CRE · DMS process step"
+    },
+    {
+     "key": "5.4",
+     "file": "sf21-5-4",
+     "label": "5.4 · Calls the customer back at the preferred time they share in response to the attempted-contact notification",
+     "sub": "NOT ANSWERED – Service CRE · Physical process step"
+    },
+    {
+     "key": "b14",
+     "file": "sf21-b14",
+     "label": "End – Welcome Call is closed",
+     "sub": "ESCALATION – Service Manager · Start / End"
+    },
+    {
+     "key": "10.1",
+     "file": "sf21-10-1",
+     "label": "10.1 · Service CRE refers adverse complaints to the Service Manager, tagging the issue type (product or service) in DMS",
+     "sub": "ESCALATION – Service Manager · DMS process step"
+    },
+    {
+     "key": "10.2",
+     "file": "sf21-10-2",
+     "label": "10.2 · Service Manager contacts the customer to understand the escalated product or service complaint",
+     "sub": "ESCALATION – Service Manager · Physical process step"
+    },
+    {
+     "key": "10.3",
+     "file": "sf21-10-3",
+     "label": "10.3 · Service Manager coordinates resolution with the Service CRM and relevant Sales team members, keeping the customer informed until closure",
+     "sub": "ESCALATION – Service Manager · Physical process step"
+    }
+   ]
+  },
+  "sf31": {
+   "flow": "sf31",
+   "title": "Chapter 3: Know Your Drive / JSW DriveConnect JSW to confirm",
+   "chapter": "Chapter 3",
+   "items": [
+    {
+     "key": "intro",
+     "file": "sf31-intro",
+     "label": "Overview",
+     "sub": "Chapter 3 · Chapter 3: Know Your Drive / JSW DriveConnect JSW to confirm"
+    },
+    {
+     "key": "1",
+     "file": "sf31-1",
+     "label": "1 · Start: Customer about to complete 3 months / 3000 Km ownership",
+     "sub": "OUTREACH – Service CRE · Start / End"
+    },
+    {
+     "key": "2",
+     "file": "sf31-2",
+     "label": "2 · Service CRE generates the list of customers who are about to complete 3 months/3000 Km ownership",
+     "sub": "OUTREACH – Service CRE · DMS process step"
+    },
+    {
+     "key": "3",
+     "file": "sf31-3",
+     "label": "3 · Service CRE validates customer eligibility for the activity with the Service CRM before initiating connect/outreach on N-7th day; Service CRM validates the customer calling list with the Service CRE before outreach",
+     "sub": "OUTREACH – Service CRE · Physical process step"
+    },
+    {
+     "key": "4",
+     "file": "sf31-4",
+     "label": "4 · Customer contactable?",
+     "sub": "OUTREACH – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "4.1",
+     "file": "sf31-4-1",
+     "label": "4.1 · Next follow-up date is updated",
+     "sub": "OUTREACH – Service CRE · DMS process step"
+    },
+    {
+     "key": "b15",
+     "file": "sf31-b15",
+     "label": "End",
+     "sub": "OUTREACH – Service CRE · Start / End"
+    },
+    {
+     "key": "5",
+     "file": "sf31-5",
+     "label": "5 · Service CRE introduces herself and the dealership, greets the customer warmly and checks whether it is a convenient time to speak",
+     "sub": "OUTREACH – Service CRE · Physical process step"
+    },
+    {
+     "key": "6",
+     "file": "sf31-6",
+     "label": "6 · Service CRE encourages the customer to share their experience of vehicle performance, range (BEV), charging (for NEV) and everyday driving",
+     "sub": "OUTREACH – Service CRE · Physical process step"
+    },
+    {
+     "key": "7",
+     "file": "sf31-7",
+     "label": "7 · Service CRE explains the purpose of the call and invites the customer for a customer connect event highlighting the opportunity to meet the service team, understand any query on vehicle features and learn practical ownership tips",
+     "sub": "OUTREACH – Service CRE · Physical process step"
+    },
+    {
+     "key": "8",
+     "file": "sf31-8",
+     "label": "8 · Service CRE offers a convenient event date, such as the 2nd or 4th Saturday of the month, based on the planned schedule, and confirms the customer’s preferred date and time",
+     "sub": "OUTREACH – Service CRE · Physical process step"
+    },
+    {
+     "key": "9",
+     "file": "sf31-9",
+     "label": "9 · Service CRE shares the event date, time, venue and relevant participation details to customer on preferred mode of communication",
+     "sub": "CONFIRMATION & PLANNING · Physical process step"
+    },
+    {
+     "key": "10",
+     "file": "sf31-10",
+     "label": "10 · Call outcomes, customer remarks and event participation responses are recorded; the confirmed inspection appointment and selected event date are recorded",
+     "sub": "CONFIRMATION & PLANNING · DMS process step"
+    },
+    {
+     "key": "11",
+     "file": "sf31-11",
+     "label": "11 · Service CRE offers to schedule a call with Service Advisor in case of any additional query",
+     "sub": "CONFIRMATION & PLANNING · Physical process step"
+    },
+    {
+     "key": "12",
+     "file": "sf31-12",
+     "label": "12 · Service CRE prepares the list of customers who have confirmed their availability for the event and submits the list to the CRM",
+     "sub": "CONFIRMATION & PLANNING · Physical process step"
+    },
+    {
+     "key": "13",
+     "file": "sf31-13",
+     "label": "13 · Service CRM validates the list of customers who have confirmed their availability",
+     "sub": "CONFIRMATION & PLANNING · Physical process step"
+    },
+    {
+     "key": "14",
+     "file": "sf31-14",
+     "label": "14 · Service CRM plans & coordinates the event with the Service Marketing Executive",
+     "sub": "CONFIRMATION & PLANNING · Physical process step"
+    },
+    {
+     "key": "15",
+     "file": "sf31-15",
+     "label": "15 · Upon arrival, Service CRM welcomes the customers and thanks them for choosing JSW and the dealership",
+     "sub": "EVENT DAY – Service CRM · Physical process step"
+    },
+    {
+     "key": "16",
+     "file": "sf31-16",
+     "label": "16 · Service CRM introduces key service team members and explains their roles and areas of expertise",
+     "sub": "EVENT DAY – Service CRM · Physical process step"
+    },
+    {
+     "key": "17",
+     "file": "sf31-17",
+     "label": "17 · Service CRM ensures customers have an opportunity for a one-to-one conversation about their ownership experience, including any questions or concerns they may prefer to discuss privately",
+     "sub": "EVENT DAY – Service CRM · Physical process step"
+    },
+    {
+     "key": "18",
+     "file": "sf31-18",
+     "label": "18 · Service CRM arranges an engaging, easy to understand session on driving, warranty coverage, general car maintenance, charging and use of the owner’s manual",
+     "sub": "EVENT DAY – Service CRM · Physical process step"
+    },
+    {
+     "key": "19",
+     "file": "sf31-19",
+     "label": "19 · Service CRM arranges practical demonstrations of charging, washing tips (for EV) and vehicle-care practices",
+     "sub": "EVENT DAY – Service CRM · Physical process step"
+    },
+    {
+     "key": "20",
+     "file": "sf31-20",
+     "label": "20 · Service CRM facilitates an open discussion for customers to share ownership experiences and ask questions",
+     "sub": "EVENT DAY – Service CRM · Physical process step"
+    },
+    {
+     "key": "21",
+     "file": "sf31-21",
+     "label": "21 · Service CRM coordinates further support for concerns requiring individual attention",
+     "sub": "EVENT DAY – Service CRM · Physical process step"
+    },
+    {
+     "key": "22",
+     "file": "sf31-22",
+     "label": "22 · Service CRM shares approved videos and informative material to the customers for later reference",
+     "sub": "EVENT DAY – Service CRM · Physical process step"
+    },
+    {
+     "key": "23",
+     "file": "sf31-23",
+     "label": "23 · Service CRM seeks feedback from participating customers and invites suggestions for making future interactions more useful",
+     "sub": "EVENT DAY – Service CRM · Physical process step"
+    },
+    {
+     "key": "b30",
+     "file": "sf31-b30",
+     "label": "End",
+     "sub": "EVENT DAY – Service CRM · Start / End"
+    }
+   ]
+  },
+  "sf41": {
+   "flow": "sf41",
+   "title": "Chapter 4: Service Due Reminder & Appointment Booking (1 of 3) – Outbound Calls",
+   "chapter": "Chapter 4",
+   "items": [
+    {
+     "key": "intro",
+     "file": "sf41-intro",
+     "label": "Overview",
+     "sub": "Chapter 4 · Chapter 4: Service Due Reminder & Appointment Booking (1 of 3) – Outbound Calls"
+    },
+    {
+     "key": "1",
+     "file": "sf41-1",
+     "label": "1 · Start: Data from Service due customers from SFDC; Appointment call received from JSW call centre; Customer captured in Dealer dialer as “missed call” as a list in SF",
+     "sub": "OUTBOUND CALL – Service CRE · Start / End"
+    },
+    {
+     "key": "2",
+     "file": "sf41-2",
+     "label": "2 · Reviews the auto-assigned list of Service Due Customers on n-15th day (including today’s due and previous follow-ups)",
+     "sub": "OUTBOUND CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "3",
+     "file": "sf41-3",
+     "label": "3 · Adds appointments received from the JSW Call Centre to the service due calling list",
+     "sub": "OUTBOUND CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "4",
+     "file": "sf41-4",
+     "label": "4 · Verifies if the customer has already booked an appointment through app/website?",
+     "sub": "OUTBOUND CALL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "4.1",
+     "file": "sf41-4-1",
+     "label": "4.1 · Booked at same dealer?",
+     "sub": "OUTBOUND CALL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "4.2",
+     "file": "sf41-4-2",
+     "label": "4.2 · Customer is marked as “Appointment done”",
+     "sub": "OUTBOUND CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "4.3",
+     "file": "sf41-4-3",
+     "label": "4.3 · Customer is marked as “Appointment done at other dealer”",
+     "sub": "OUTBOUND CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "b25",
+     "file": "sf41-b25",
+     "label": "End",
+     "sub": "OUTBOUND CALL – Service CRE · Start / End"
+    },
+    {
+     "key": "5",
+     "file": "sf41-5",
+     "label": "5 · Customer connected?",
+     "sub": "OUTBOUND CALL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "6",
+     "file": "sf41-6",
+     "label": "6 · Warmly greets the customer, explains the upcoming service schedule, due service type, preferred date and time, standard estimate cost and time and any customer’s queries/concerns/instructions, while referring to the standard SDR script",
+     "sub": "OUTBOUND CALL – Service CRE · Physical process step"
+    },
+    {
+     "key": "7",
+     "file": "sf41-7",
+     "label": "7 · Accesses customer and vehicle details as available on SFDC basis customer’s calling number being from his Registered mobile number / customer’s preferred workshop setting in SFDC. Customer would be asked for verification via RMN or OTP",
+     "sub": "OUTBOUND CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "8",
+     "file": "sf41-8",
+     "label": "8 · Checks the available slots as against the Customer’s preferred date and time along with any Pick & drop slots (if sought) by customer in SFDC",
+     "sub": "OUTBOUND CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "8.1",
+     "file": "sf41-8-1",
+     "label": "8.1 · Preferred appointment or pick & drop slot available?",
+     "sub": "OUTBOUND CALL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "9",
+     "file": "sf41-9",
+     "label": "9 · Provides alternate slots in case preferred appointment or pick & drop slot is not available matching customer convenience to slot availability in SFDC",
+     "sub": "APPOINTMENT BOOKING – Service CRE · Physical process step"
+    },
+    {
+     "key": "10",
+     "file": "sf41-10",
+     "label": "10 · Confirms appointment date, time & P&D (if required) if all of the above are available in SFDC with OTP confirmation. The customer is marked as “Appointment Done” for the dealer in SFDC",
+     "sub": "APPOINTMENT BOOKING – Service CRE · DMS process step"
+    },
+    {
+     "key": "11",
+     "file": "sf41-11",
+     "label": "11 · Shares relevant appointment information and customer concerns with the Service Advisor and Parts team",
+     "sub": "APPOINTMENT BOOKING – Service CRE · Physical process step"
+    },
+    {
+     "key": "12",
+     "file": "sf41-12",
+     "label": "12 · Refers technical, warranty, or safety related queries to the appropriate trained team member",
+     "sub": "APPOINTMENT BOOKING – Service CRE · Physical process step"
+    },
+    {
+     "key": "5.1",
+     "file": "sf41-5-1",
+     "label": "5.1 · Updates the call status as “Not Connected” when the customer cannot be reached and triggers the WhatsApp “Attempted Reach out” notification with booking options",
+     "sub": "APPOINTMENT BOOKING – Service CRE · DMS process step"
+    },
+    {
+     "key": "5.2",
+     "file": "sf41-5-2",
+     "label": "5.2 · Updates the existing case with the customer’s preferred callback date and time",
+     "sub": "APPOINTMENT BOOKING – Service CRE · DMS process step"
+    },
+    {
+     "key": "5.3",
+     "file": "sf41-5-3",
+     "label": "5.3 · Connects with any non-contactable customer as per preferred date and time given by such customer against WA notification to fix the appointment",
+     "sub": "APPOINTMENT BOOKING – Service CRE · Physical process step"
+    }
+   ]
+  },
+  "sf42": {
+   "flow": "sf42",
+   "title": "Chapter 4: Service Due Reminder & Appointment Booking (2 of 3) – Inbound Calls",
+   "chapter": "Chapter 4",
+   "items": [
+    {
+     "key": "intro",
+     "file": "sf42-intro",
+     "label": "Overview",
+     "sub": "Chapter 4 · Chapter 4: Service Due Reminder & Appointment Booking (2 of 3) – Inbound Calls"
+    },
+    {
+     "key": "20",
+     "file": "sf42-20",
+     "label": "20 · Start: Call received via JSW Helpline / Dealer locator via App / Website / Google",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · Start / End"
+    },
+    {
+     "key": "25",
+     "file": "sf42-25",
+     "label": "25 · Confirms the service type, concerns, preferred date and time, and special instructions",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · Physical process step"
+    },
+    {
+     "key": "20.1",
+     "file": "sf42-20-1",
+     "label": "20.1 · Call answered live?",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · Question – follow Yes or No"
+    },
+    {
+     "key": "20.2",
+     "file": "sf42-20-2",
+     "label": "20.2 · System logs missed call in SFDC",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · DMS process step"
+    },
+    {
+     "key": "26",
+     "file": "sf42-26",
+     "label": "26 · Explains the standard service cost and estimated time as per the appointment checklist",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · Physical process step"
+    },
+    {
+     "key": "22",
+     "file": "sf42-22",
+     "label": "22 · Calls back customers whose calls were missed within one hour",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · Physical process step"
+    },
+    {
+     "key": "21",
+     "file": "sf42-21",
+     "label": "21 · Warmly greets the customer and understands the service requirement",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · Physical process step"
+    },
+    {
+     "key": "26.1",
+     "file": "sf42-26-1",
+     "label": "26.1 · Preferred appointment slot available?",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · Question – follow Yes or No"
+    },
+    {
+     "key": "22.1",
+     "file": "sf42-22-1",
+     "label": "22.1 · Calling from a different number?",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · Question – follow Yes or No"
+    },
+    {
+     "key": "27",
+     "file": "sf42-27",
+     "label": "27 · Offers alternative slots if the preferred appointment slot is unavailable",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · Physical process step"
+    },
+    {
+     "key": "28",
+     "file": "sf42-28",
+     "label": "28 · Checks pick-up/drop-off requirements and confirms available timing and location",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · DMS process step"
+    },
+    {
+     "key": "23",
+     "file": "sf42-23",
+     "label": "23 · Requests the registered mobile number if calling from a different number",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · Physical process step"
+    },
+    {
+     "key": "29",
+     "file": "sf42-29",
+     "label": "29 · Reconfirms the agreed appointment details with the customer",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · Physical process step"
+    },
+    {
+     "key": "24",
+     "file": "sf42-24",
+     "label": "24 · Guides the customer through OTP verification, where required",
+     "sub": "INBOUND CALLS – CRE (Hostess) / Service Reception Co-ordinator · DMS process step"
+    }
+   ]
+  },
+  "sf43": {
+   "flow": "sf43",
+   "title": "Chapter 4: Service Due Reminder & Appointment Booking (3 of 3) – N-1 Day Call, No-show & Service CRM",
+   "chapter": "Chapter 4",
+   "items": [
+    {
+     "key": "intro",
+     "file": "sf43-intro",
+     "label": "Overview",
+     "sub": "Chapter 4 · Chapter 4: Service Due Reminder & Appointment Booking (3 of 3) – N-1 Day Call, No-show & Service CRM"
+    },
+    {
+     "key": "13",
+     "file": "sf43-13",
+     "label": "13 · Reviews the N-1 day call list in SF of customers with appointments scheduled for the next day",
+     "sub": "N-1 DAY CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "14",
+     "file": "sf43-14",
+     "label": "14 · Calls the customer one day before the appointment to reconfirm the appointment date and time, using the N-1 day calling script",
+     "sub": "N-1 DAY CALL – Service CRE · Physical process step"
+    },
+    {
+     "key": "15",
+     "file": "sf43-15",
+     "label": "15 · Captures the Voice of Customer on the service requirement and confirms the time and location of pick-up (if opted)",
+     "sub": "N-1 DAY CALL – Service CRE · Physical process step"
+    },
+    {
+     "key": "16",
+     "file": "sf43-16",
+     "label": "16 · Customer requests a reschedule or cancellation?",
+     "sub": "N-1 DAY CALL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "17",
+     "file": "sf43-17",
+     "label": "17 · On confirmation, assigns the pick-up & drop driver in SF (if opted); records the confirmation call outcome",
+     "sub": "N-1 DAY CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "17.1",
+     "file": "sf43-17-1",
+     "label": "17.1 · Driver changes due to a contingency?",
+     "sub": "N-1 DAY CALL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "18",
+     "file": "sf43-18",
+     "label": "18 · Updates the driver details in SF if the driver changes due to a contingency",
+     "sub": "N-1 DAY CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "19",
+     "file": "sf43-19",
+     "label": "19 · Customer arrives for the appointment?",
+     "sub": "N-1 DAY CALL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "19.1",
+     "file": "sf43-19-1",
+     "label": "19.1 · Customer is marked as “Closed: Turnup” against call type “Service Due Call” on arrival",
+     "sub": "N-1 DAY CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "b21",
+     "file": "sf43-b21",
+     "label": "End – customer arrives at the workshop",
+     "sub": "N-1 DAY CALL – Service CRE · Start / End"
+    },
+    {
+     "key": "19.2",
+     "file": "sf43-19-2",
+     "label": "19.2 · Customer is marked as “No Turnup” if the customer does not arrive and takes no action on the post-appointment reminder within 24 hours",
+     "sub": "RESCHEDULE / NO-SHOW – Service CRE · DMS process step"
+    },
+    {
+     "key": "19.3",
+     "file": "sf43-19-3",
+     "label": "19.3 · Contacts no-show customers marked “No Turnup” in SF on Day n+1 to reschedule (where n is the scheduled visit date)",
+     "sub": "RESCHEDULE / NO-SHOW – Service CRE · Physical process step"
+    },
+    {
+     "key": "b22",
+     "file": "sf43-b22",
+     "label": "No Show Customer Follow-up – see Chapter 10",
+     "sub": "RESCHEDULE / NO-SHOW – Service CRE · Start / End"
+    },
+    {
+     "key": "b1",
+     "file": "sf43-b1",
+     "label": "Reviews daily service-due calling lists, calling progress, and appointment conversion with the Service CRE",
+     "sub": "SUPPORT – Service CRM · Physical process step"
+    },
+    {
+     "key": "b3",
+     "file": "sf43-b3",
+     "label": "Guides the Service CRE on slot availability, workshop capacity, and pick-up/drop-off coordination if required",
+     "sub": "SUPPORT – Service CRM · Physical process step"
+    },
+    {
+     "key": "b4",
+     "file": "sf43-b4",
+     "label": "Monitors call quality, calibration* and coaches the Service CRE on telephonic etiquette and appointment checklist adherence",
+     "sub": "SUPPORT – Service CRM · Physical process step"
+    },
+    {
+     "key": "b6",
+     "file": "sf43-b6",
+     "label": "Intervenes to support customer discussions or resolve scheduling constraints when escalated by the Service CRE",
+     "sub": "SUPPORT – Service CRM · Physical process step"
+    }
+   ]
+  },
+  "sf51": {
+   "flow": "sf51",
+   "title": "Chapter 5: Appointment Changes & Rescheduling",
+   "chapter": "Chapter 5",
+   "items": [
+    {
+     "key": "intro",
+     "file": "sf51-intro",
+     "label": "Overview",
+     "sub": "Chapter 5 · Chapter 5: Appointment Changes & Rescheduling"
+    },
+    {
+     "key": "1",
+     "file": "sf51-1",
+     "label": "1, 1.1 · Start: Inbound call for appointment change or rescheduling",
+     "sub": "REQUEST INTAKE – CRE (Hostess) · Start / End"
+    },
+    {
+     "key": "b4",
+     "file": "sf51-b4",
+     "label": "Receives inbound calls for appointment changes or rescheduling and connects the customer with the Service CRE",
+     "sub": "REQUEST INTAKE – CRE (Hostess) · Physical process step"
+    },
+    {
+     "key": "2",
+     "file": "sf51-2",
+     "label": "2, 2.1 · Start: Customer’s call to the dealership missed",
+     "sub": "REQUEST INTAKE – CRE (Hostess) · Start / End"
+    },
+    {
+     "key": "b16",
+     "file": "sf51-b16",
+     "label": "Calls back customers whose calls to the dealership were missed, within 1 hour of the call being received, and connects them with the Service CRE",
+     "sub": "REQUEST INTAKE – CRE (Hostess) · Physical process step"
+    },
+    {
+     "key": "3",
+     "file": "sf51-3",
+     "label": "3 · Start: Customer reschedules or cancels through the App/Website/Chatbot",
+     "sub": "REQUEST INTAKE – CRE (Hostess) · Start / End"
+    },
+    {
+     "key": "b32",
+     "file": "sf51-b32",
+     "label": "Reviews alerts for appointment changes or cancellations made by customers through the App/Website and informs the Service CRE",
+     "sub": "REQUEST INTAKE – CRE (Hostess) · Physical process step"
+    },
+    {
+     "key": "b37",
+     "file": "sf51-b37",
+     "label": "Start: Workshop-initiated change",
+     "sub": "REQUEST INTAKE – CRE (Hostess) · Start / End"
+    },
+    {
+     "key": "b38",
+     "file": "sf51-b38",
+     "label": "Service CRE explains the reason for workshop-initiated changes and offers suitable alternatives",
+     "sub": "REQUEST INTAKE – CRE (Hostess) · Physical process step"
+    },
+    {
+     "key": "4",
+     "file": "sf51-4",
+     "label": "4 · Greets the customer and understands whether they wish to reschedule or cancel the appointment",
+     "sub": "RESCHEDULE OR CANCEL – Service CRE · Physical process step"
+    },
+    {
+     "key": "5",
+     "file": "sf51-5",
+     "label": "5 · Customer wishes to cancel?",
+     "sub": "RESCHEDULE OR CANCEL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "6",
+     "file": "sf51-6",
+     "label": "6 · Enquires about the reason for cancellation and explores rescheduling based on the customer’s needs",
+     "sub": "RESCHEDULE OR CANCEL – Service CRE · Physical process step"
+    },
+    {
+     "key": "7",
+     "file": "sf51-7",
+     "label": "7 · Customer agrees to reschedule?",
+     "sub": "RESCHEDULE OR CANCEL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "7.1",
+     "file": "sf51-7-1",
+     "label": "7.1, 7.2 · Confirms cancellation with the customer when rescheduling is declined",
+     "sub": "RESCHEDULE OR CANCEL – Service CRE · Physical process step"
+    },
+    {
+     "key": "b23",
+     "file": "sf51-b23",
+     "label": "Tags the existing appointment as “Cancelled” with Mode of Cancellation “Dealer” when the customer confirms cancellation",
+     "sub": "RESCHEDULE OR CANCEL – Service CRE · DMS process step"
+    },
+    {
+     "key": "b33",
+     "file": "sf51-b33",
+     "label": "End – appointment cancelled",
+     "sub": "RESCHEDULE OR CANCEL – Service CRE · Start / End"
+    },
+    {
+     "key": "8",
+     "file": "sf51-8",
+     "label": "8 · Checks available service slots for the customer’s preferred date and offers alternate times if the preferred slot is unavailable",
+     "sub": "REVISED APPOINTMENT – Service CRE · DMS process step"
+    },
+    {
+     "key": "9",
+     "file": "sf51-9",
+     "label": "9, 10 · Confirms the revised service requirement and any special instructions",
+     "sub": "REVISED APPOINTMENT – Service CRE · Physical process step"
+    },
+    {
+     "key": "11",
+     "file": "sf51-11",
+     "label": "11 · Checks whether pick-up and drop is required, or whether the customer wishes to change the existing pick-up and drop preference",
+     "sub": "REVISED APPOINTMENT – Service CRE · Physical process step"
+    },
+    {
+     "key": "12",
+     "file": "sf51-12",
+     "label": "12 · Checks pick-up and drop availability for the revised date and time, and offers alternatives if it is unavailable",
+     "sub": "REVISED APPOINTMENT – Service CRE · DMS process step"
+    },
+    {
+     "key": "13",
+     "file": "sf51-13",
+     "label": "13 · Confirms the revised appointment with the customer, including pick-up and drop timing and location where applicable",
+     "sub": "REVISED APPOINTMENT – Service CRE · Physical process step"
+    },
+    {
+     "key": "b21",
+     "file": "sf51-b21",
+     "label": "Captures the confirmed revised appointment details in SF, including pick-up and drop time and location where applicable; marks the customer as “Appointment Done” for the dealer",
+     "sub": "REVISED APPOINTMENT – Service CRE · DMS process step"
+    },
+    {
+     "key": "14",
+     "file": "sf51-14",
+     "label": "14 · Shares revised appointment details with the relevant Service Advisor and Parts team",
+     "sub": "REVISED APPOINTMENT – Service CRE · Physical process step"
+    },
+    {
+     "key": "15",
+     "file": "sf51-15",
+     "label": "15 · Calls the customer one day before the revised appointment to reconfirm the visit, and handles any further rescheduling or cancellation request as above",
+     "sub": "REVISED APPOINTMENT – Service CRE · Physical process step"
+    },
+    {
+     "key": "16",
+     "file": "sf51-16",
+     "label": "16 · Assigns the pick-up and drop driver in SF once the customer confirms the appointment on the confirmation call",
+     "sub": "REVISED APPOINTMENT – Service CRE · DMS process step"
+    },
+    {
+     "key": "17",
+     "file": "sf51-17",
+     "label": "17 · Customer turns up?",
+     "sub": "REVISED APPOINTMENT – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "b3",
+     "file": "sf51-b3",
+     "label": "Coordinates with the service team to resolve scheduling constraints escalated by the Service CRE",
+     "sub": "SUPPORT – Service CRM · Physical process step"
+    },
+    {
+     "key": "b5",
+     "file": "sf51-b5",
+     "label": "Supports customer discussions when suitable alternatives cannot be agreed",
+     "sub": "SUPPORT – Service CRM · Physical process step"
+    },
+    {
+     "key": "b8",
+     "file": "sf51-b8",
+     "label": "Guides the Service CRE on handling cancellation concerns and retaining the service opportunity",
+     "sub": "SUPPORT – Service CRM · Physical process step"
+    },
+    {
+     "key": "17.1",
+     "file": "sf51-17-1",
+     "label": "17.1, 17.2 · Customer is marked “No Turnup” when the customer does not turn up and takes no action on the reminder within 24 hours",
+     "sub": "NO-SHOW – Service CRE · DMS process step"
+    },
+    {
+     "key": "b28",
+     "file": "sf51-b28",
+     "label": "Contacts customers who do not turn up and have not acted on the reminder within 24 hours, to reschedule the appointment",
+     "sub": "NO-SHOW – Service CRE · Physical process step"
+    },
+    {
+     "key": "b42",
+     "file": "sf51-b42",
+     "label": "Marked “Closed: Turnup” – End",
+     "sub": "NO-SHOW – Service CRE · Start / End"
+    }
+   ]
+  },
+  "sf61": {
+   "flow": "sf61",
+   "title": "Chapter 6: Vehicle Pick-up & Drop (1 of 2) – Planning & Pick-up",
+   "chapter": "Chapter 6",
+   "items": [
+    {
+     "key": "intro",
+     "file": "sf61-intro",
+     "label": "Overview",
+     "sub": "Chapter 6 · Chapter 6: Vehicle Pick-up & Drop (1 of 2) – Planning & Pick-up"
+    },
+    {
+     "key": "1",
+     "file": "sf61-1",
+     "label": "1, 2 · Start: Customer requests pick-up & drop",
+     "sub": "PLANNING – Service CRE · Start / End"
+    },
+    {
+     "key": "b3",
+     "file": "sf61-b3",
+     "label": "Verifies the customer’s pick-up & drop requirement, collection address and preferred timing for pick-up & drop",
+     "sub": "PLANNING – Service CRE · Physical process step"
+    },
+    {
+     "key": "3",
+     "file": "sf61-3",
+     "label": "3 · Calls the customer one day before the appointment (N-1 day, where N is the day of the workshop visit) to reconfirm the appointment and pick-up & drop request",
+     "sub": "PLANNING – Service CRE · Physical process step"
+    },
+    {
+     "key": "4",
+     "file": "sf61-4",
+     "label": "4 · Customer requests to reschedule or cancel?",
+     "sub": "PLANNING – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "5",
+     "file": "sf61-5",
+     "label": "5 · Assigns the pick-up & drop driver in SF once the customer confirms the appointment on the confirmation call; assigns third-party drivers in SF at least 4 hours before pick-up or drop",
+     "sub": "PLANNING – Service CRE · DMS process step"
+    },
+    {
+     "key": "6",
+     "file": "sf61-6",
+     "label": "6, 7 · Coordinates collection timing and route planning with the assigned driver",
+     "sub": "PLANNING – Service CRE · Physical process step"
+    },
+    {
+     "key": "8",
+     "file": "sf61-8",
+     "label": "8 · Shares any customer instructions and pick-up details with the driver",
+     "sub": "PLANNING – Service CRE · Physical process step"
+    },
+    {
+     "key": "b29",
+     "file": "sf61-b29",
+     "label": "Coordinates a virtual interaction between Customer and Service Advisor to clarify customer concerns",
+     "sub": "PLANNING – Service CRE · Physical process step"
+    },
+    {
+     "key": "9",
+     "file": "sf61-9",
+     "label": "9 · Receives the list of pick-ups & drops scheduled for the day on app",
+     "sub": "PICK-UP ACTIVITIES – Driver · Physical process step"
+    },
+    {
+     "key": "10",
+     "file": "sf61-10",
+     "label": "10, 11 · Calls the customer 30 minutes before the pick-up time to confirm arrival at the pick-up location",
+     "sub": "PICK-UP ACTIVITIES – Driver · Physical process step"
+    },
+    {
+     "key": "b8",
+     "file": "sf61-b8",
+     "label": "Departs from the base location for the pick-up at the planned time and updates on the app for notification to customer, ETA, tracking and 2-way chat communication between customer and driver enabled on app",
+     "sub": "PICK-UP ACTIVITIES – Driver · DMS process step"
+    },
+    {
+     "key": "12",
+     "file": "sf61-12",
+     "label": "12 · Reaches the pick-up location at the scheduled time with notification to the customer",
+     "sub": "PICK-UP ACTIVITIES – Driver · Physical process step"
+    },
+    {
+     "key": "b21",
+     "file": "sf61-b21",
+     "label": "Greets the customer, presents an official ID and authorization letter issued by the workshop",
+     "sub": "PICK-UP ACTIVITIES – Driver · Physical process step"
+    },
+    {
+     "key": "14",
+     "file": "sf61-14",
+     "label": "14 · Understands the customer’s demanded repairs and concerns, and inspects the vehicle with the customer to agree on its existing condition",
+     "sub": "PICK-UP ACTIVITIES – Driver · Physical process step"
+    },
+    {
+     "key": "15",
+     "file": "sf61-15",
+     "label": "15, 16 · Captures the customer’s voice, a 360-degree video and at least 10 vehicle photographs on the app",
+     "sub": "PICK-UP ACTIVITIES – Driver · DMS process step"
+    },
+    {
+     "key": "b30",
+     "file": "sf61-b30",
+     "label": "Explains the risk declaration digital checklist and obtains the customer’s acknowledgement",
+     "sub": "PICK-UP ACTIVITIES – Driver · Physical process step"
+    },
+    {
+     "key": "17",
+     "file": "sf61-17",
+     "label": "17 · Driver obtains the customer’s OTP and digital signature before taking custody of the vehicle",
+     "sub": "PICK-UP (CONTINUED) – Driver  →  VEHICLE RECEIPT – Service Advisor · DMS process step"
+    },
+    {
+     "key": "18",
+     "file": "sf61-18",
+     "label": "18, 19 · Driver drives the vehicle to the workshop and hands it over to the Service Advisor",
+     "sub": "PICK-UP (CONTINUED) – Driver  →  VEHICLE RECEIPT – Service Advisor · Physical process step"
+    },
+    {
+     "key": "b10",
+     "file": "sf61-b10",
+     "label": "Service advisor scans QR code from driver’s app to fetch vehicle repair information to create RO and may call customer for more explanation on demanded repairs and any other details",
+     "sub": "PICK-UP (CONTINUED) – Driver  →  VEHICLE RECEIPT – Service Advisor · DMS process step"
+    },
+    {
+     "key": "20",
+     "file": "sf61-20",
+     "label": "20 · Receives the vehicle from the driver and reviews handover observations",
+     "sub": "PICK-UP (CONTINUED) – Driver  →  VEHICLE RECEIPT – Service Advisor · Physical process step"
+    },
+    {
+     "key": "b17",
+     "file": "sf61-b17",
+     "label": "Clarifies any incomplete or unclear customer concerns before job card creation",
+     "sub": "PICK-UP (CONTINUED) – Driver  →  VEHICLE RECEIPT – Service Advisor · Physical process step"
+    },
+    {
+     "key": "22",
+     "file": "sf61-22",
+     "label": "22 · Creates the job card as per the RO Creation SOP",
+     "sub": "PICK-UP (CONTINUED) – Driver  →  VEHICLE RECEIPT – Service Advisor · DMS process step"
+    },
+    {
+     "key": "8.1",
+     "file": "sf61-8-1",
+     "label": "8.1 · Service Advisor connects virtually with the customer to understand service requirements and concerns",
+     "sub": "PICK-UP (CONTINUED) – Driver  →  VEHICLE RECEIPT – Service Advisor · Physical process step"
+    }
+   ]
+  },
+  "sf62": {
+   "flow": "sf62",
+   "title": "Chapter 6: Vehicle Pick-up & Drop (2 of 2) – Drop",
+   "chapter": "Chapter 6",
+   "items": [
+    {
+     "key": "intro",
+     "file": "sf62-intro",
+     "label": "Overview",
+     "sub": "Chapter 6 · Chapter 6: Vehicle Pick-up & Drop (2 of 2) – Drop"
+    },
+    {
+     "key": "23",
+     "file": "sf62-23",
+     "label": "23, 24 · Start: Vehicle ready for drop",
+     "sub": "DROP PLANNING – Service CRE · Start / End"
+    },
+    {
+     "key": "25",
+     "file": "sf62-25",
+     "label": "25 · Freshly assigns a driver against the job card in SF for drop-only cases",
+     "sub": "DROP PLANNING – Service CRE · DMS process step"
+    },
+    {
+     "key": "b6",
+     "file": "sf62-b6",
+     "label": "Calls the customer one day before the drop, for drop-only cases, to confirm the drop date, time and location",
+     "sub": "DROP PLANNING – Service CRE · Physical process step"
+    },
+    {
+     "key": "27",
+     "file": "sf62-27",
+     "label": "27 · Calls the customer before leaving the workshop to confirm the drop location and time",
+     "sub": "DROP ACTIVITIES – Driver · Physical process step"
+    },
+    {
+     "key": "28",
+     "file": "sf62-28",
+     "label": "28 · Greets the customer at the drop location, captures the customer's voice, records a 360-degree video and at least 10 vehicle photographs on the app, and obtains the customer's digital signature",
+     "sub": "DROP ACTIVITIES – Driver · DMS process step"
+    },
+    {
+     "key": "29",
+     "file": "sf62-29",
+     "label": "29 · Confirms with the customer that the demanded repairs have been completed to their satisfaction and hands over the vehicle",
+     "sub": "DROP ACTIVITIES – Driver · Physical process step"
+    },
+    {
+     "key": "26",
+     "file": "sf62-26",
+     "label": "26 · Obtains Service Head approval before releasing a vehicle on a gate pass without payment, where applicable",
+     "sub": "JOB CARD CLOSURE – Service Advisor · Physical process step"
+    },
+    {
+     "key": "30",
+     "file": "sf62-30",
+     "label": "30 · For Drop - SA closes the job card on App; basis OTP based verification from customer for allowing SA to close JC on App",
+     "sub": "JOB CARD CLOSURE – Service Advisor · DMS process step"
+    },
+    {
+     "key": "b13",
+     "file": "sf62-b13",
+     "label": "End",
+     "sub": "JOB CARD CLOSURE – Service Advisor · Start / End"
+    }
+   ]
+  },
+  "sf71": {
+   "flow": "sf71",
+   "title": "Chapter 7: Non-Contactable Customers Process",
+   "chapter": "Chapter 7",
+   "items": [
+    {
+     "key": "intro",
+     "file": "sf71-intro",
+     "label": "Overview",
+     "sub": "Chapter 7 · Chapter 7: Non-Contactable Customers Process"
+    },
+    {
+     "key": "1",
+     "file": "sf71-1",
+     "label": "1 · Start: Service due calling list (today’s dues and previous follow-ups, status “Pending”)",
+     "sub": "REMINDER CALL – Service CRE · Start / End"
+    },
+    {
+     "key": "2",
+     "file": "sf71-2",
+     "label": "2 · Reviews previous contact attempts and available customer information in the service due calling list before calling the customer",
+     "sub": "REMINDER CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "3",
+     "file": "sf71-3",
+     "label": "3 · Calls the customer for the service reminder and appointment booking, making courteous, well-timed attempts to connect",
+     "sub": "REMINDER CALL – Service CRE · Physical process step"
+    },
+    {
+     "key": "4",
+     "file": "sf71-4",
+     "label": "4 · Call connected?",
+     "sub": "REMINDER CALL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "4.1",
+     "file": "sf71-4-1",
+     "label": "4.1 · Records unsuccessful service reminder calls as “Not Connected” against call type “Service Due Call”",
+     "sub": "REMINDER CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "4.2",
+     "file": "sf71-4-2",
+     "label": "4.2 · Triggers the WhatsApp reach-out notification with App/Web booking options and a preferred callback request",
+     "sub": "REMINDER CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "4.3",
+     "file": "sf71-4-3",
+     "label": "4.3 · Updates each contact attempt with the outcome, such as customer response, incorrect contact details or preferred callback time",
+     "sub": "REMINDER CALL – Service CRE · DMS process step"
+    },
+    {
+     "key": "5",
+     "file": "sf71-5",
+     "label": "5 · Incorrect or incomplete contact details prevent further contact?",
+     "sub": "REMINDER CALL – Service CRE · Question – follow Yes or No"
+    },
+    {
+     "key": "5.1",
+     "file": "sf71-5-1",
+     "label": "5.1 · Seeks support from the Service CRM when incorrect or incomplete contact details prevent further contact",
+     "sub": "REMINDER CALL – Service CRE · Physical process step"
+    },
+    {
+     "key": "6",
+     "file": "sf71-6",
+     "label": "6 · Calls the customer back at the preferred date and time shared in their response, referring to the earlier message for continuity",
+     "sub": "CALLBACK & BOOKING – Service CRE · Physical process step"
+    },
+    {
+     "key": "7",
+     "file": "sf71-7",
+     "label": "7 · Confirms that it is a convenient time to speak and verifies the customer’s contact details and preferred communication channel",
+     "sub": "CALLBACK & BOOKING – Service CRE · Physical process step"
+    },
+    {
+     "key": "8",
+     "file": "sf71-8",
+     "label": "8 · Corrects contact details and communication preferences after verification with the customer",
+     "sub": "CALLBACK & BOOKING – Service CRE · DMS process step"
+    },
+    {
+     "key": "9",
+     "file": "sf71-9",
+     "label": "9 · Explains the purpose of the call and takes the customer’s inputs on all points of the service appointment checklist",
+     "sub": "CALLBACK & BOOKING – Service CRE · Physical process step"
+    },
+    {
+     "key": "10",
+     "file": "sf71-10",
+     "label": "10 · Offers an alternate time when the preferred slot is unavailable, and offers pick-up and drop where available",
+     "sub": "CALLBACK & BOOKING – Service CRE · Physical process step"
+    },
+    {
+     "key": "11",
+     "file": "sf71-11",
+     "label": "11 · Confirms the service appointment with the customer, including pick-up/drop timing and location where applicable",
+     "sub": "CALLBACK & BOOKING – Service CRE · Physical process step"
+    },
+    {
+     "key": "12",
+     "file": "sf71-12",
+     "label": "12 · Captures the confirmed appointment details and completes customer OTP verification; the customer is marked as “Appointment Done”",
+     "sub": "CALLBACK & BOOKING – Service CRE · DMS process step"
+    },
+    {
+     "key": "13",
+     "file": "sf71-13",
+     "label": "13 · Keeps follow-up communication clear, helpful and respectful, avoiding unnecessary repeat contact",
+     "sub": "CALLBACK & BOOKING – Service CRE · Physical process step"
+    },
+    {
+     "key": "b25",
+     "file": "sf71-b25",
+     "label": "End – appointment booked",
+     "sub": "CALLBACK & BOOKING – Service CRE · Start / End"
+    },
+    {
+     "key": "b2",
+     "file": "sf71-b2",
+     "label": "Reviews the daily pending vs. completed call status, non-contactable cases and pending callbacks with the Service CRE",
+     "sub": "SUPPORT – Service CRM · Physical process step"
+    },
+    {
+     "key": "b5",
+     "file": "sf71-b5",
+     "label": "Guides the Service CRE on appropriate follow-up and on resolving contact-detail discrepancies",
+     "sub": "SUPPORT – Service CRM · Physical process step"
+    },
+    {
+     "key": "b7",
+     "file": "sf71-b7",
+     "label": "Coaches the Service CRE on courteous communication, follow-up discipline, accurate recording of interactions and customer-information confidentiality",
+     "sub": "SUPPORT – Service CRM · Physical process step"
+    },
+    {
+     "key": "b10",
+     "file": "sf71-b10",
+     "label": "Reviews contact-ability challenges and identifies opportunities to improve customer-data quality",
+     "sub": "SUPPORT – Service CRM · Physical process step"
+    }
+   ]
+  },
+  "sf81": {
+   "flow": "sf81",
+   "title": "Chapter 8: Gate Arrival",
+   "chapter": "Chapter 8",
+   "items": [
+    {
+     "key": "intro",
+     "file": "sf81-intro",
+     "label": "Overview",
+     "sub": "Chapter 8 · Chapter 8: Gate Arrival"
+    },
+    {
+     "key": "11",
+     "file": "sf81-11",
+     "label": "11 · Gate Guard maintains the vehicle entry and exit record and physically verifies vehicles pending in the workshop on daily basis",
+     "sub": "Physical process step"
+    },
+    {
+     "key": "1",
+     "file": "sf81-1",
+     "label": "1 · Start: Day’s appointments",
+     "sub": "AT THE GATE – Gate Guard · Start / End"
+    },
+    {
+     "key": "2",
+     "file": "sf81-2",
+     "label": "2 · Reviews the day’s appointment list on the mobile app & printout before arrivals begin",
+     "sub": "AT THE GATE – Gate Guard · DMS process step"
+    },
+    {
+     "key": "3",
+     "file": "sf81-3",
+     "label": "3 · Greets the arriving customer or driver courteously and confirms the purpose of the visit",
+     "sub": "AT THE GATE – Gate Guard · Physical process step"
+    },
+    {
+     "key": "4",
+     "file": "sf81-4",
+     "label": "4 · Requests the appointment QR code from the customer or driver for verification",
+     "sub": "AT THE GATE – Gate Guard · DMS process step"
+    },
+    {
+     "key": "5",
+     "file": "sf81-5",
+     "label": "5 · QR code available and scanned?",
+     "sub": "AT THE GATE – Gate Guard · Question – follow Yes or No"
+    },
+    {
+     "key": "6",
+     "file": "sf81-6",
+     "label": "6 · Scan the appointment QR code to validate the booking against the dealership",
+     "sub": "AT THE GATE – Gate Guard · DMS process step"
+    },
+    {
+     "key": "6.1",
+     "file": "sf81-6-1",
+     "label": "6.1 · Mark the customer as “Checked in”",
+     "sub": "AT THE GATE – Gate Guard · DMS process step"
+    },
+    {
+     "key": "7",
+     "file": "sf81-7",
+     "label": "7 · Capture gate-in details, including entry time, odometer reading and fuel/battery level, for every arriving vehicle",
+     "sub": "AT THE GATE – Gate Guard · DMS process step"
+    },
+    {
+     "key": "8",
+     "file": "sf81-8",
+     "label": "8 · Vehicle arriving through pick-up or RSA/towing?",
+     "sub": "AT THE GATE – Gate Guard · Question – follow Yes or No"
+    },
+    {
+     "key": "9",
+     "file": "sf81-9",
+     "label": "9 · Guides customers with verified appointments to the designated parking area and service reception",
+     "sub": "AT THE GATE – Gate Guard · Physical process step"
+    },
+    {
+     "key": "10",
+     "file": "sf81-10",
+     "label": "10 · Ensures that vehicle entry is recorded accurately and coordinates with the reception team for any arrival information that cannot be safely confirmed at the gate",
+     "sub": "AT THE GATE – Gate Guard · Physical process step"
+    },
+    {
+     "key": "3.1",
+     "file": "sf81-3-1",
+     "label": "3.1 · Pick & Drop Driver keeps the appointment QR code at hand and presents it to the Gate Guard for entry verification",
+     "sub": "NO QR / WALK-IN – Gate Guard  |  Pick & Drop Driver · Physical process step"
+    },
+    {
+     "key": "5.1",
+     "file": "sf81-5-1",
+     "label": "5.1 · Requests the vehicle registration number or registered mobile number if the QR code is unavailable or cannot be scanned; inputs it in the appointment search module",
+     "sub": "NO QR / WALK-IN – Gate Guard  |  Pick & Drop Driver · DMS process step"
+    },
+    {
+     "key": "5.2",
+     "file": "sf81-5-2",
+     "label": "5.2 · Appointment details found?",
+     "sub": "NO QR / WALK-IN – Gate Guard  |  Pick & Drop Driver · Question – follow Yes or No"
+    },
+    {
+     "key": "5.3",
+     "file": "sf81-5-3",
+     "label": "5.3 · Tag the arrival as “Walk-in” in the app if no appointment details are found, fetching customer data through the registered mobile number or creating a manual entry where data is unavailable",
+     "sub": "NO QR / WALK-IN – Gate Guard  |  Pick & Drop Driver · DMS process step"
+    },
+    {
+     "key": "5.4",
+     "file": "sf81-5-4",
+     "label": "5.4 · Reassures customers without a valid appointment that service reception will assist them through the walk-in process and provides clear directions",
+     "sub": "NO QR / WALK-IN – Gate Guard  |  Pick & Drop Driver · Physical process step"
+    },
+    {
+     "key": "b24",
+     "file": "sf81-b24",
+     "label": "Walk-in process",
+     "sub": "NO QR / WALK-IN – Gate Guard  |  Pick & Drop Driver · Start / End"
+    },
+    {
+     "key": "8.1",
+     "file": "sf81-8-1",
+     "label": "8.1 · For vehicles arriving through pick-up or RSA/towing, Gate Guard coordinates with the service reception team for vehicle-receiving guidance",
+     "sub": "NO QR / WALK-IN – Gate Guard  |  Pick & Drop Driver · Physical process step"
+    },
+    {
+     "key": "8.2",
+     "file": "sf81-8-2",
+     "label": "8.2 · Pick-up & RSA/towing driver follows Gate Guard’s directions to the designated vehicle-receiving area",
+     "sub": "NO QR / WALK-IN – Gate Guard  |  Pick & Drop Driver · Physical process step"
+    },
+    {
+     "key": "12",
+     "file": "sf81-12",
+     "label": "12 · Coordinates with Gate Guard to support customer or vehicle movement from the workshop entrance to the designated reception or receiving area",
+     "sub": "SERVICE RECEPTION – Service Reception Co-ordinator  |  Service Advisor · Physical process step"
+    },
+    {
+     "key": "13",
+     "file": "sf81-13",
+     "label": "13 · Customer arrived within the ±1 hour appointment window?",
+     "sub": "SERVICE RECEPTION – Service Reception Co-ordinator  |  Service Advisor · Question – follow Yes or No"
+    },
+    {
+     "key": "13.1",
+     "file": "sf81-13-1",
+     "label": "13.1 · Ensures the allotted Service Advisor is available to receive the customer, and allocates another Service Advisor on priority if the allotted one is unavailable",
+     "sub": "SERVICE RECEPTION – Service Reception Co-ordinator  |  Service Advisor · Physical process step"
+    },
+    {
+     "key": "13.2",
+     "file": "sf81-13-2",
+     "label": "13.2 · Confirms that the customer has arrived within the ±1 hour appointment window and promptly introduces them to the assigned Service Advisor",
+     "sub": "SERVICE RECEPTION – Service Reception Co-ordinator  |  Service Advisor · Physical process step"
+    },
+    {
+     "key": "13.3",
+     "file": "sf81-13-3",
+     "label": "13.3 · Adds customers arriving outside the appointment window to the Service Advisor allocation queue and keeps them informed of their position through the reception display screen",
+     "sub": "SERVICE RECEPTION – Service Reception Co-ordinator  |  Service Advisor · Physical process step"
+    },
+    {
+     "key": "13.4",
+     "file": "sf81-13-4",
+     "label": "13.4 · Prioritizes Service Advisor allocation on the basis of appointment (over walk-in) and gate-in time",
+     "sub": "SERVICE RECEPTION – Service Reception Co-ordinator  |  Service Advisor · Physical process step"
+    },
+    {
+     "key": "13.5",
+     "file": "sf81-13-5",
+     "label": "13.5 · Allocates a Service Advisor on the basis of availability, using the reception web portal to view customers awaiting allocation, the day’s appointments, Service Advisor availability, overall job card progress and job card opening status of previous customers",
+     "sub": "SERVICE RECEPTION – Service Reception Co-ordinator  |  Service Advisor · DMS process step"
+    },
+    {
+     "key": "14",
+     "file": "sf81-14",
+     "label": "14 · Service Advisor greets the customer personally at the parking bay or reception on receiving the arrival notification",
+     "sub": "SERVICE RECEPTION – Service Reception Co-ordinator  |  Service Advisor · Physical process step"
+    },
+    {
+     "key": "b25",
+     "file": "sf81-b25",
+     "label": "End – customer received by the Service Advisor",
+     "sub": "SERVICE RECEPTION – Service Reception Co-ordinator  |  Service Advisor · Start / End"
+    }
+   ]
+  },
+  "sf91": {
+   "flow": "sf91",
+   "title": "Chapter 9: Customer Reception at Workshop (1 of 2) – Arrival & Service Advisor Allocation",
+   "chapter": "Chapter 9",
+   "items": [
+    {
+     "key": "intro",
+     "file": "sf91-intro",
+     "label": "Overview",
+     "sub": "Chapter 9 · Chapter 9: Customer Reception at Workshop (1 of 2) – Arrival & Service Advisor Allocation"
+    },
+    {
+     "key": "1",
+     "file": "sf91-1",
+     "label": "1 · Allocates Service Advisors to next-day appointment customers one day before the scheduled visit (N-1 day), in coordination with the service team and based on Service Advisor availability",
+     "sub": "RECEPTION – Service Reception Co-Ordinator · DMS process step"
+    },
+    {
+     "key": "2",
+     "file": "sf91-2",
+     "label": "2 · Start: Customer arrives at reception",
+     "sub": "RECEPTION – Service Reception Co-Ordinator · Start / End"
+    },
+    {
+     "key": "3",
+     "file": "sf91-3",
+     "label": "3 · Greets arriving customers promptly and courteously by name, guides them to the lounge and requests them to wait for their Service Advisor",
+     "sub": "RECEPTION – Service Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "4",
+     "file": "sf91-4",
+     "label": "4 · Verifies: customer holds an appointment?",
+     "sub": "RECEPTION – Service Reception Co-Ordinator · Question – follow Yes or No"
+    },
+    {
+     "key": "5",
+     "file": "sf91-5",
+     "label": "5 · Arrived within ±1 hour of the scheduled time?",
+     "sub": "RECEPTION – Service Reception Co-Ordinator · Question – follow Yes or No"
+    },
+    {
+     "key": "6",
+     "file": "sf91-6",
+     "label": "6 · Ensures customers arriving within the ±1-hour window are met at reception by their assigned Service Advisor on priority",
+     "sub": "RECEPTION – Service Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "7",
+     "file": "sf91-7",
+     "label": "7 · Assigned Service Advisor available?",
+     "sub": "RECEPTION – Service Reception Co-Ordinator · Question – follow Yes or No"
+    },
+    {
+     "key": "7.1",
+     "file": "sf91-7-1",
+     "label": "7.1 · Allocates an alternate Service Advisor on priority if the assigned Service Advisor is unavailable (reassigns in SF)",
+     "sub": "RECEPTION – Service Reception Co-Ordinator · DMS process step"
+    },
+    {
+     "key": "4.1",
+     "file": "sf91-4-1",
+     "label": "4.1 · Welcomes walk-in customers, explains the reception process and guides them to the lounge",
+     "sub": "WAITING QUEUE – Service Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "8",
+     "file": "sf91-8",
+     "label": "8, 9 · Allocates an available Service Advisor to customers arriving outside the ±1-hour window while they wait in the lounge",
+     "sub": "WAITING QUEUE – Service Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "b14",
+     "file": "sf91-b14",
+     "label": "Prioritizes Service Advisor allocation for waiting customers based on appointment status (appointment ahead of walk-in) and gate-in time; reviews the waiting list on the reception web portal",
+     "sub": "WAITING QUEUE – Service Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "10",
+     "file": "sf91-10",
+     "label": "10, 11 · Keeps waiting customers informed of their allocation status and proactively updates them on any delays or changes",
+     "sub": "WAITING QUEUE – Service Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "b19",
+     "file": "sf91-b19",
+     "label": "Escalates prolonged waiting, allocation constraints or customer dissatisfaction to CRM Service or the Service Manager",
+     "sub": "WAITING QUEUE – Service Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "12",
+     "file": "sf91-12",
+     "label": "12, 13 · Informs the Service Reception Co-Ordinator immediately if unable to attend an assigned customer",
+     "sub": "MEETING THE CUSTOMER – Service Advisor · Physical process step"
+    },
+    {
+     "key": "b4",
+     "file": "sf91-b4",
+     "label": "Greets and welcomes the assigned appointment customer at reception on priority once alerted of their arrival (views the customer arrival alert in SF/App)",
+     "sub": "MEETING THE CUSTOMER – Service Advisor · Physical process step"
+    },
+    {
+     "key": "14",
+     "file": "sf91-14",
+     "label": "14, 15 · Meets customers allocated from the waiting queue promptly at the reception or lounge",
+     "sub": "MEETING THE CUSTOMER – Service Advisor · Physical process step"
+    },
+    {
+     "key": "b9",
+     "file": "sf91-b9",
+     "label": "Introduces themselves as the customer’s dedicated service contact, confirms the purpose of the visit, listens attentively to the customer’s requirements and explains the next steps before proceeding to joint inspection",
+     "sub": "MEETING THE CUSTOMER – Service Advisor · Physical process step"
+    },
+    {
+     "key": "b12",
+     "file": "sf91-b12",
+     "label": "Proceed to joint inspection",
+     "sub": "MEETING THE CUSTOMER – Service Advisor · Start / End"
+    },
+    {
+     "key": "16",
+     "file": "sf91-16",
+     "label": "16 · Communicates the estimated delivery time after estimate approval and confirms the customer’s preference to wait at the lounge or drop off the vehicle and return",
+     "sub": "MEETING THE CUSTOMER – Service Advisor · Physical process step"
+    },
+    {
+     "key": "17",
+     "file": "sf91-17",
+     "label": "17 · Customer waits at the lounge?",
+     "sub": "MEETING THE CUSTOMER – Service Advisor · Question – follow Yes or No"
+    },
+    {
+     "key": "b25",
+     "file": "sf91-b25",
+     "label": "Supports the Service Reception Co-Ordinator in arranging an alternate Service Advisor when the assigned advisor is unavailable",
+     "sub": "SUPPORT – CRM Service · Physical process step"
+    },
+    {
+     "key": "b26",
+     "file": "sf91-b26",
+     "label": "Coordinates with the Service Manager to address allocation constraints and escalated customer waiting concerns",
+     "sub": "SUPPORT – CRM Service · Physical process step"
+    },
+    {
+     "key": "b27",
+     "file": "sf91-b27",
+     "label": "Supports clear communication with affected customers to prevent dissatisfaction or escalation",
+     "sub": "SUPPORT – CRM Service · Physical process step"
+    }
+   ]
+  },
+  "sf92": {
+   "flow": "sf92",
+   "title": "Chapter 9: Customer Reception at Workshop (2 of 2) – Waiting, Drop-off & Service Completion",
+   "chapter": "Chapter 9",
+   "items": [
+    {
+     "key": "intro",
+     "file": "sf92-intro",
+     "label": "Overview",
+     "sub": "Chapter 9 · Chapter 9: Customer Reception at Workshop (2 of 2) – Waiting, Drop-off & Service Completion"
+    },
+    {
+     "key": "b3",
+     "file": "sf92-b3",
+     "label": "Service Advisor marks \"Customer Waiting\" in SF against the service request number/JC# for customers opting to wait at the lounge",
+     "sub": "LOUNGE PATH – Service Advisor / Reception Co-Ordinator · DMS process step"
+    },
+    {
+     "key": "19",
+     "file": "sf92-19",
+     "label": "19 · SRC accompanies customers opting to wait to the lounge and briefs them on lounge amenities such as Wi-Fi, beverage station, progress update screen, virtual meeting zone and entertainment",
+     "sub": "LOUNGE PATH – Service Advisor / Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "20",
+     "file": "sf92-20",
+     "label": "20 · SRC briefs waiting customers on available lounge facilities, offers refreshments as per their preference and coordinates other comfort requirements with Housekeeping / Pantry Support",
+     "sub": "LOUNGE PATH – Service Advisor / Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "21",
+     "file": "sf92-21",
+     "label": "21 · SRC checks on lounge customers comfort at regular intervals and responds promptly to their requests",
+     "sub": "LOUNGE PATH – Service Advisor / Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "22",
+     "file": "sf92-22",
+     "label": "22 · Lounge customer interested in accessories or merchandise?",
+     "sub": "LOUNGE PATH – Service Advisor / Reception Co-Ordinator · Question – follow Yes or No"
+    },
+    {
+     "key": "23",
+     "file": "sf92-23",
+     "label": "23 · Service Advisor meets lounge customers in person and updates them on vehicle progress at the halfway point",
+     "sub": "LOUNGE PATH – Service Advisor / Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "22.1",
+     "file": "sf92-22-1",
+     "label": "22.1 · SRC connects interested customers with the Accessory Sales Executive",
+     "sub": "ACCESSORIES – Accessory Sales Executive · Physical process step"
+    },
+    {
+     "key": "22.2",
+     "file": "sf92-22-2",
+     "label": "22.2 · Interacts with interested lounge customers and answers their queries on accessories and merchandise",
+     "sub": "ACCESSORIES – Accessory Sales Executive · Physical process step"
+    },
+    {
+     "key": "22.3",
+     "file": "sf92-22-3",
+     "label": "22.3 · Searches the JC# using the vehicle number and records customer interest in accessories or merchandise in SF",
+     "sub": "ACCESSORIES – Accessory Sales Executive · DMS process step"
+    },
+    {
+     "key": "22.4",
+     "file": "sf92-22-4",
+     "label": "22.4 · Checks accessory availability with the store and confirms the purchase decision with the customer",
+     "sub": "ACCESSORIES – Accessory Sales Executive · Physical process step"
+    },
+    {
+     "key": "22.5",
+     "file": "sf92-22-5",
+     "label": "22.5 · Updates purchased accessory details against the JC# in SF for billing",
+     "sub": "ACCESSORIES – Accessory Sales Executive · DMS process step"
+    },
+    {
+     "key": "b4",
+     "file": "sf92-b4",
+     "label": "Service Advisor marks \"Customer Pickup vehicle after repair\" in SF against the service request number/JC# for drop-off customers",
+     "sub": "DROP-OFF PATH – Service Advisor / Reception Co-Ordinator · DMS process step"
+    },
+    {
+     "key": "25",
+     "file": "sf92-25",
+     "label": "25 · Service Advisor inputs the confirmed expected vehicle delivery time in SF for drop-off customers",
+     "sub": "DROP-OFF PATH – Service Advisor / Reception Co-Ordinator · DMS process step"
+    },
+    {
+     "key": "26",
+     "file": "sf92-26",
+     "label": "26, 27 · SRC coordinates available drop assistance for customers who do not intend to wait at the workshop",
+     "sub": "DROP-OFF PATH – Service Advisor / Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "28",
+     "file": "sf92-28",
+     "label": "28 · Service Advisor sees off drop-off customers courteously and arranges a vehicle to drop them where required",
+     "sub": "DROP-OFF PATH – Service Advisor / Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "b18",
+     "file": "sf92-b18",
+     "label": "Service Advisor notifies drop-off customers of vehicle progress at the halfway point",
+     "sub": "DROP-OFF PATH – Service Advisor / Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "29",
+     "file": "sf92-29",
+     "label": "29 · Explains any additional jobs, costs or service delays due to parts unavailability and takes the customer’s approval before proceeding",
+     "sub": "SERVICE COMPLETION – Service Advisor / Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "30",
+     "file": "sf92-30",
+     "label": "30 · Marks the repair as \"Completed\" in SF on service completion",
+     "sub": "SERVICE COMPLETION – Service Advisor / Reception Co-Ordinator · DMS process step"
+    },
+    {
+     "key": "31",
+     "file": "sf92-31",
+     "label": "31, 32 · Calls drop-off customers on service completion to inform them the vehicle is ready and confirms the pick-up time",
+     "sub": "SERVICE COMPLETION – Service Advisor / Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "33",
+     "file": "sf92-33",
+     "label": "33 · SRC calls drop-off customers 30 minutes before the confirmed pick-up time as a gentle reminder when pick-up is close to workshop closing time",
+     "sub": "SERVICE COMPLETION – Service Advisor / Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "b17",
+     "file": "sf92-b17",
+     "label": "SRC receives returning drop-off customers at reception and informs the Service Advisor of their arrival, including customers arriving outside ±1 hour of the confirmed pick-up time",
+     "sub": "SERVICE COMPLETION – Service Advisor / Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "34",
+     "file": "sf92-34",
+     "label": "34 · Meets the customer on service completion, personally explains the work carried out and escorts them to the vehicle before proceeding to Billing, Payment & Delivery",
+     "sub": "SERVICE COMPLETION – Service Advisor / Reception Co-Ordinator · Physical process step"
+    },
+    {
+     "key": "b24",
+     "file": "sf92-b24",
+     "label": "Billing, Payment & Delivery",
+     "sub": "SERVICE COMPLETION – Service Advisor / Reception Co-Ordinator · Start / End"
+    }
+   ]
+  }
+ }
+};</script><script>(function(){
 'use strict';
 var NAME='Standard Operating Procedures - Service';
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -2310,6 +4265,338 @@ function openSearch(){
   });
 }
 document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();openSearch()}});
+
+/* ---------- voice walkthrough across all 13 service process flows & 9 chapters ---------- */
+(function(){
+var WK=window.__SVC_WALK__;
+if(!WK||!WK.CH_INFO||!WK.WT) return;
+var CH_INFO=WK.CH_INFO, WT=WK.WT;
+var playI='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+var pauseI='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+var RATES=[1,1.25,1.5,2], ri=0;
+var A=null, curWalk=null, walkIdx=-1, player=null;
+
+function getFemaleVoice(){
+  if(!window.speechSynthesis) return null;
+  var vs=window.speechSynthesis.getVoices()||[];
+  return vs.find(function(v){return /female|neerja|samantha|zira|swara|kavya|victoria/i.test(v.name)&&(/en-in/i.test(v.lang)||/en/i.test(v.lang))})
+      || vs.find(function(v){return /female|samantha|zira|victoria/i.test(v.name)})
+      || vs.find(function(v){return /en-in/i.test(v.lang)})
+      || vs[0]||null;
+}
+
+function buildWalkPlayer(){
+  if(player) return;
+  player=document.createElement('div');
+  player.className='vw-player';
+  player.setAttribute('role','region');
+  player.setAttribute('aria-label','Audio walkthrough player');
+  player.innerHTML='<div class="vw-meta">'
+    +'<p class="vw-k"><span class="vw-badge" id="vwBadge">Chapter Walkthrough</span><span id="vwContext"></span><span id="vwN"></span></p>'
+    +'<p class="vw-t" id="vwT"></p>'
+    +'<p class="vw-s" id="vwS"></p>'
+    +'</div>'
+    +'<div class="vw-ctl">'
+    +'<button type="button" class="vw-prev" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zm3 7l10 7V5z"/></svg></button>'
+    +'<button type="button" class="vw-pp" aria-label="Pause">'+pauseI+'</button>'
+    +'<button type="button" class="vw-next" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button>'
+    +'<button type="button" class="vw-sp" aria-label="Playback speed">1×</button>'
+    +'<button type="button" class="vw-x" aria-label="Stop walkthrough"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>'
+    +'</div>'
+    +'<div class="vw-bar"><i id="vwP"></i></div>';
+  document.body.appendChild(player);
+
+  $('.vw-pp',player).onclick=toggleWalk;
+  $('.vw-prev',player).onclick=function(){goWalk(walkIdx-1)};
+  $('.vw-next',player).onclick=function(){goWalk(walkIdx+1)};
+  $('.vw-x',player).onclick=stopWalkthrough;
+  $('.vw-sp',player).onclick=function(){
+    ri=(ri+1)%RATES.length;
+    this.textContent=(RATES[ri]===1?'1':String(RATES[ri]))+'×';
+    if(A) A.playbackRate=RATES[ri];
+  };
+}
+
+function clearWalkHl(){
+  $$('.nd.is-narrating,.st.is-narrating,.ch-walk-btn.is-active,.vw-btn.is-active').forEach(function(e){
+    e.classList.remove('is-narrating','is-active');
+  });
+}
+
+function isElInView(el){
+  if(!el) return false;
+  var r=el.getBoundingClientRect();
+  return r.top>=70&&r.bottom<=innerHeight-110;
+}
+
+function setWalkPP(playing){
+  if(!player) return;
+  var b=$('.vw-pp',player);
+  if(!b) return;
+  b.innerHTML=playing?pauseI:playI;
+  b.setAttribute('aria-label',playing?'Pause':'Play');
+}
+
+function updateWalkUI(){
+  if(!curWalk||walkIdx<0||walkIdx>=curWalk.items.length) return;
+  var it=curWalk.items[walkIdx];
+  $('#vwBadge',player).textContent=it.isOverview?'Chapter Overview':(curWalk.mode==='chapter'?'Chapter Walkthrough':'Process Walkthrough');
+  var ctx=(it.chName?it.chName:'')+(it.flowTitle?' · '+it.flowTitle:'');
+  $('#vwContext',player).textContent=ctx?' · '+ctx:'';
+  $('#vwN',player).textContent=' · '+(walkIdx+1)+' / '+curWalk.items.length;
+  $('#vwT',player).textContent=it.label;
+  $('#vwS',player).textContent=it.sub||'';
+  $('.vw-prev',player).disabled=walkIdx<=0;
+  $('.vw-next',player).disabled=walkIdx>=curWalk.items.length-1;
+  $('.vw-sp',player).textContent=(RATES[ri]===1?'1':String(RATES[ri]))+'×';
+  setWalkPP(A&&!A.paused);
+  $$('.ch-walk-btn').forEach(function(btn){
+    btn.classList.toggle('is-active',!!(it.chId&&btn.getAttribute('data-ch-walk')===it.chId));
+  });
+  $$('.vw-btn').forEach(function(btn){
+    btn.classList.toggle('is-active',!!(it.flow&&btn.getAttribute('data-flow')===it.flow));
+  });
+}
+
+function hlWalk(it){
+  clearWalkHl();
+  if(it.chId){
+    var chBtn=$('button[data-ch-walk="'+it.chId+'"]');
+    if(chBtn) chBtn.classList.add('is-active');
+  }
+  if(it.flow){
+    var flBtn=$('button.vw-btn[data-flow="'+it.flow+'"]');
+    if(flBtn) flBtn.classList.add('is-active');
+  }
+  if(it.isOverview){
+    var sec=document.getElementById(it.chId+'-overview')||document.getElementById(it.chId);
+    if(sec&&!isElInView(sec)) sec.scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
+  var sp=$('.split[data-flow="'+it.flow+'"]');
+  if(!sp) return;
+  if(it.key==='intro'){
+    var blk=sp.closest('.sfx-block')||sp.closest('.ch-sec');
+    if(blk&&!isElInView(blk)) blk.scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
+  var n=$('.nd[data-key="'+CSS.escape(it.key)+'"]',sp);
+  var s=$('.st[data-key="'+CSS.escape(it.key)+'"]',sp);
+  pick(sp,it.key,true);
+  if(n){
+    n.classList.add('is-narrating');
+    var sc=n.closest('.fc-scroll');
+    if(sc){
+      var sr=sc.getBoundingClientRect();
+      if(sr.top<60||sr.bottom>innerHeight-100) sc.scrollIntoView({behavior:'smooth',block:'center'});
+      centerIn(sc,n);
+    }
+  }
+  if(s) s.classList.add('is-narrating');
+}
+
+function goWalk(i){
+  if(!curWalk||i<0||i>=curWalk.items.length){
+    if(curWalk&&i>=curWalk.items.length) stopWalkthrough();
+    return;
+  }
+  walkIdx=i;
+  var it=curWalk.items[i];
+  if(!A){
+    A=new Audio();
+    A.preload='auto';
+    A.addEventListener('ended',function(){
+      if(curWalk&&walkIdx<curWalk.items.length-1) goWalk(walkIdx+1);
+      else stopWalkthrough();
+    });
+    A.addEventListener('timeupdate',function(){
+      if(A.duration&&player) $('#vwP',player).style.width=(A.currentTime/A.duration*100)+'%';
+    });
+    A.addEventListener('play',function(){setWalkPP(true)});
+    A.addEventListener('pause',function(){setWalkPP(false)});
+    A.addEventListener('error',function(){
+      if('speechSynthesis' in window&&curWalk){
+        var curIt=curWalk.items[walkIdx];
+        var utter=new SpeechSynthesisUtterance((curIt?curIt.label:'')+'. '+(curIt&&curIt.sub?curIt.sub:''));
+        var fv=getFemaleVoice(); if(fv) utter.voice=fv;
+        utter.rate=RATES[ri];
+        utter.onend=function(){
+          if(curWalk&&walkIdx<curWalk.items.length-1) goWalk(walkIdx+1);
+          else stopWalkthrough();
+        };
+        window.speechSynthesis.speak(utter);
+      }else{
+        if(curWalk&&walkIdx<curWalk.items.length-1) goWalk(walkIdx+1);
+        else stopWalkthrough();
+      }
+    });
+  }
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  A.src='assets/audio/walkthrough-svc/'+it.file+'.mp3';
+  A.playbackRate=RATES[ri];
+  if(player) $('#vwP',player).style.width='0';
+  A.play().catch(function(){setWalkPP(false)});
+  hlWalk(it);
+  updateWalkUI();
+}
+
+function toggleWalk(){
+  if(!A) return;
+  if(A.paused) A.play().catch(function(){}); else A.pause();
+}
+
+function buildChapterPlaylist(chId){
+  var ch=CH_INFO[chId];
+  if(!ch) return null;
+  var playlist=[];
+  playlist.push({
+    isOverview:true,
+    chId:chId,
+    chName:ch.kicker,
+    file:ch.overviewFile,
+    label:ch.kicker+': '+ch.name+' — Overview',
+    sub:'Dealer Objective, Customer Impact & Process Trigger',
+    key:'overview'
+  });
+  ch.flows.forEach(function(flowId,fIdx){
+    var flow=WT[flowId];
+    if(!flow) return;
+    flow.items.forEach(function(item){
+      playlist.push({
+        flow:flowId,
+        chId:chId,
+        chName:ch.kicker,
+        flowIdx:fIdx+1,
+        flowTotal:ch.flows.length,
+        flowTitle:flow.title,
+        key:item.key,
+        file:item.file,
+        label:item.label,
+        sub:item.sub||flow.title
+      });
+    });
+  });
+  return {mode:'chapter',chId:chId,title:ch.kicker+': '+ch.name,items:playlist};
+}
+
+function startChapterWalkthrough(chId){
+  closePop();
+  var pl=buildChapterPlaylist(chId);
+  if(!pl||!pl.items.length) return;
+  curWalk=pl;
+  if(!player) buildWalkPlayer();
+  player.classList.add('is-on');
+  root.classList.add('vw-open');
+  goWalk(0);
+}
+
+function startFlowWalkthrough(flowId){
+  closePop();
+  var ownerChId=null;
+  Object.keys(CH_INFO).forEach(function(cid){
+    if(CH_INFO[cid].flows.indexOf(flowId)>-1) ownerChId=cid;
+  });
+  if(!ownerChId) return;
+  var pl=buildChapterPlaylist(ownerChId);
+  if(!pl) return;
+  curWalk=pl;
+  curWalk.mode='flow';
+  curWalk.flowId=flowId;
+  var startIdx=0;
+  for(var i=0;i<pl.items.length;i++){
+    if(pl.items[i].flow===flowId){startIdx=i;break}
+  }
+  if(!player) buildWalkPlayer();
+  player.classList.add('is-on');
+  root.classList.add('vw-open');
+  goWalk(startIdx);
+}
+
+function stopWalkthrough(){
+  if(A){A.pause();A.removeAttribute('src');A.load()}
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  clearWalkHl();
+  if(player) player.classList.remove('is-on');
+  curWalk=null;
+  walkIdx=-1;
+  root.classList.remove('vw-open');
+}
+
+function mountChapterWalkthroughButtons(){
+  $$('article.jx-chapter[data-ch]').forEach(function(art){
+    var chId=art.dataset.ch, info=CH_INFO[chId];
+    if(!info) return;
+    var head=$('.ch-head',art);
+    if(!head||$('.ch-walk-btn',head)) return;
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='ch-walk-btn';
+    b.setAttribute('data-ch-walk',chId);
+    b.setAttribute('aria-label','Listen to full '+info.kicker+' walkthrough');
+    b.innerHTML='<span class="ch-walk-ico">'+playI+'</span>'
+      +'<span class="ch-walk-tx">'
+      +'<span class="ch-walk-h">Chapter Walkthrough <span class="ch-walk-badge">Full Tour</span></span>'
+      +'<span class="ch-walk-sub">Listen to full narration · '+info.flows.length+(info.flows.length===1?' flow':' flows')+'</span>'
+      +'</span>';
+    b.onclick=function(e){
+      e.stopPropagation();
+      if(curWalk&&curWalk.mode==='chapter'&&curWalk.chId===chId&&player&&player.classList.contains('is-on')) stopWalkthrough();
+      else startChapterWalkthrough(chId);
+    };
+    head.appendChild(b);
+  });
+}
+
+function mountWalkthroughButtons(){
+  mountChapterWalkthroughButtons();
+  Object.keys(WT).forEach(function(flow){
+    var sp=$('.split[data-flow="'+flow+'"]');
+    if(!sp) return;
+    var blk=sp.closest('.sfx-block');
+    if(!blk||$('.vw-btn',blk)) return;
+    var tEl=$('.sfx-t',blk);
+    var row=document.createElement('div');
+    row.className='sfx-head-row';
+    if(tEl&&tEl.parentNode===blk){
+      blk.insertBefore(row,tEl);
+      row.appendChild(tEl);
+    }else{
+      blk.insertBefore(row,sp);
+    }
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='lg-i vw-btn';
+    b.setAttribute('data-flow',flow);
+    b.setAttribute('aria-label','Voice process flow: step-by-step audio narration of this flowchart');
+    b.innerHTML='<i class="lg-c">'+playI+'</i>Voice process flow';
+    b.onclick=function(e){
+      e.stopPropagation();
+      if(curWalk&&curWalk.mode==='flow'&&curWalk.flowId===flow&&player&&player.classList.contains('is-on')) stopWalkthrough();
+      else startFlowWalkthrough(flow);
+    };
+    row.appendChild(b);
+  });
+}
+
+document.addEventListener('click',function(e){
+  if(!curWalk||!player||!player.classList.contains('is-on')||e.target.closest('.vw-player,.ch-walk-btn,.vw-btn')) return;
+  var h=e.target.closest('.nd[data-key],.st[data-key]');
+  if(!h) return;
+  var fl=h.closest('[data-flow]');
+  if(!fl) return;
+  var targetFlow=fl.dataset.flow, targetKey=h.dataset.key;
+  for(var i=0;i<curWalk.items.length;i++){
+    if(curWalk.items[i].flow===targetFlow&&curWalk.items[i].key===targetKey){
+      goWalk(i);
+      break;
+    }
+  }
+});
+
+window.addEventListener('hashchange',function(){if(curWalk)stopWalkthrough()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&curWalk)stopWalkthrough()});
+mountWalkthroughButtons();
+})();
 
 route();
 })();
