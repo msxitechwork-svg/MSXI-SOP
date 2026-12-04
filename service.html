@@ -2096,6 +2096,29 @@ html,body{overflow-x:clip}
 .fz-block.has-sel .fz-d-in{padding-right:44px}
 @media (max-width:640px){.fz-d-x{top:8px;right:8px;width:34px;height:34px}}
 .fz-block.is-full.has-sel .fz-d{position:relative}
+/* r6 readability floor: no text under ~12px */
+body .jx-nav-num{font-size:12.5px}body .jx-nav-group-label{font-size:12px}
+.fz-b{font-size:calc(14px*var(--fk,1))}.fz-b.k-n{font-size:calc(13.5px*var(--fk,1))}.fz-b.k-f{font-size:calc(13px*var(--fk,1))}
+.fz-nh{font-size:calc(13px*var(--fk,1))}.st-nf .ntf-h{font-size:12px}
+.fz-hd .fz-b{font-size:calc(13.5px*var(--fk,1))}
+.fz-m i{font-size:calc(13px*var(--fk,1));height:calc(20px*var(--fk,1));min-width:calc(22px*var(--fk,1))}
+.fz-tg{font-size:calc(13px*var(--fk,1))}
+.fz-cp{font-size:calc(13.5px*var(--fk,1))}
+.fz-p{font-size:calc(13px*var(--fk,1));padding:2px 10px}
+.fz-iso-k{font-size:calc(13px*var(--fk,1))}
+.lgx{font-size:11.5px;height:20px}
+.yn{font-size:11.5px}
+.st-mk,.bgp-n .st-mk{font-size:12.5px}.nx .st-mk{font-size:12px}
+.who{font-size:12.5px}
+.tl-n{font-size:13px}
+.tabx-bar button em{font-size:12.5px}
+.jx-kicker b{font-size:13px}
+.ch-meta span,.nfh span,.sfx-lg .lg-i{font-size:13.5px}
+.rl small,.fz-d dt,.bgp-k,.wk-b small,.tbc-tag,.hm-stat>span:last-child{font-size:12.5px}
+.hm-next small{font-size:12px}.hm-ph li button b{font-size:13px}
+body .xp-ring-c small{font-size:11.5px}body .xp-stat span,body .pp-stat span,body .pp-ph-k{font-size:12px}
+body .jx-kicker,body .jx-kicker span{font-size:12.5px}body .jx-pager-k{font-size:12px}
+.fz-b.k-t{border-radius:26px;padding:11px 16px}
 /* ---- Complete Process Pathway (home) ---- */
 .pp{margin:30px 0 6px;position:relative}
 .pp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 14px}
@@ -2588,7 +2611,7 @@ function route(fx){
   function hitSeg(x,y,w,h,skip){var c=0;all.forEach(function(S,j){if(j===skip)return;S.forEach(function(sg){var a=sg[0],b=sg[1],x1=Math.min(a[0],b[0])-1,x2=Math.max(a[0],b[0])+1,y1=Math.min(a[1],b[1])-1,y2=Math.max(a[1],b[1])+1;if(x2>x-w/2&&x1<x+w/2&&y2>y-h/2&&y1<y+h/2)c++})});return c}
   function hitLab(x,y,w,h){for(var i=0;i<labs.length;i++){var l=labs[i];if(Math.abs(l.x-x)<(l.w+w)/2+3&&Math.abs(l.y-y)<(l.h+h)/2+3)return 1}return 0}
   out.forEach(function(o,j){var p=o.p,e=p.e,P=o.P;if(!p.lab)return;
-    var w=p.lab.length*8+22,h=20,bestC=1e9,bx=0,by=0,acc=0;
+    var ms=document.createElement('span');ms.className='fz-p '+p.lab.toLowerCase();ms.textContent=p.lab;ms.style.visibility='hidden';pl.appendChild(ms);var w=Math.max(p.lab.length*8+22,ms.offsetWidth+4),h=Math.max(20,ms.offsetHeight+2);pl.removeChild(ms);var bestC=1e9,bx=0,by=0,acc=0;
     for(var i=1;i<P.length&&acc<260;i++){var a=P[i-1],b=P[i],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);
       for(var t=(i===1?Math.min(L/2,(dx?w/2:h/2)+6):6);t<=L-6;t+=6){var x0=a[0]+dx/L*t,y0=a[1]+dy/L*t;
         [[0,0,0],[0,-(h/2+3),40],[0,h/2+3,45],[-(w/2+3),0,40],[w/2+3,0,45]].forEach(function(o){if((o[0]&&!dy)||(o[1]&&!dx)&&(o[0]||o[1]))return;var x=x0+o[0],y=y0+o[1];
@@ -2677,7 +2700,7 @@ D.addEventListener('click',function(e){
 });
 
 /* ---------- flowcharts ---------- */
-var ZMIN=.4,ZMAX=1.5,ZREAD=.72;
+var ZMIN=.4,ZMAX=1.5,ZREAD=.69;
 function pagesOf(art){return $$('.fz-block',art)}
 function charts(art){
   var id=art.dataset.ch;
@@ -2689,7 +2712,7 @@ function charts(art){
       pg.s.forEach(function(s){host._byKey[s.key]=s;host._byI[s.i]=s});
     });
   }
-  var go=function(){$$('.fz-host',art).forEach(function(h){if(!h._pg)return;Flow.route(h);fit(h,false);watch(h)})};
+  var go=function(){$$('.fz-host',art).forEach(function(h){if(!h._pg)return;fit(h,false);Flow.route(h);fit(h,false);watch(h)})};
   requestAnimationFrame(function(){requestAnimationFrame(go)});
   if(D.fonts&&D.fonts.status!=='loaded')D.fonts.ready.then(go);
 }
@@ -2708,7 +2731,7 @@ function fit(h,force){
   if(!h.offsetParent&&!h.parentNode.offsetParent)return;
   if(h._user&&!force)return;
   var sc=h.closest('.fz-scroll'),n={w:h._minW};if(!n.w)return;
-  var z=(sc.clientWidth-2)/n.w;z=Math.min(1,Math.max(z,h.closest('.is-full')?ZMIN:ZREAD));setZ(h,z);
+  var z=(sc.clientWidth-2)/n.w;z=Math.min(1,Math.max(z,h.closest('.is-full')?ZMIN:ZREAD));var fk=Math.max(1,Math.min(1.4,.95/Math.max(z,ZREAD)));fk=Math.round(fk*20)/20;if(h._fk!==fk){h._fk=fk;h.style.setProperty('--fk',fk)}setZ(h,z);
 }
 function fitAll(){$$('.fz-host').forEach(function(h){if(h._pg&&h.offsetParent)fit(h,false)})}
 var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(fitAll,100)});
