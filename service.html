@@ -1887,7 +1887,7 @@ ul.chk>li:hover{background:#FAFAF8}
 .fz-bar{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}
 .fz-bar button{height:32px;min-width:36px;padding:0 14px;border-radius:999px;border:1px solid var(--jx-line);background:#fff;color:var(--jx-ink);font:inherit;font-size:13px;font-weight:650;cursor:pointer}
 .fz-bar button:hover{background:var(--jx-soft)}
-.fz-scroll{overflow:auto;cursor:grab;overscroll-behavior:contain;scrollbar-width:thin;border-radius:14px}
+.fz-scroll{overflow:auto;scrollbar-gutter:stable both-edges;cursor:grab;overscroll-behavior:contain;scrollbar-width:thin;border-radius:14px}
 .fz-scroll.is-drag{cursor:grabbing;user-select:none}
 .fz-view{position:relative;min-width:0}
 .fz-host:empty{min-height:120px}
@@ -2582,7 +2582,7 @@ function charts(art){
 }
 function watch(h){
   if(h._ro||!window.ResizeObserver)return;var t;
-  h._ro=new ResizeObserver(function(){clearTimeout(t);t=setTimeout(function(){if(h.offsetParent){Flow.route(h);fit(h,!h._user)}},90)});
+  h._ro=new ResizeObserver(function(){clearTimeout(t);t=setTimeout(function(){if(!h.offsetParent)return;var g=$('.fz-g',h),k=g.offsetWidth+'x'+g.offsetHeight+'x'+h.closest('.fz-scroll').clientWidth;if(k===h._k)return;h._k=k;Flow.route(h);fit(h,!h._user)},120)});
   h._ro.observe($('.fz-g',h));
 }
 function nat(h){var g=$('.fz-g',h);return{w:g.offsetWidth,h:g.offsetHeight}}
