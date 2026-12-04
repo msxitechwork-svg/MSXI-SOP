@@ -2396,7 +2396,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function build(fx,D,fid){
   D.n=D.n.filter(function(n){return n.k!=='x'});var N=D.c.length,R=0;D.n.forEach(function(n){if(n.r>R)R=n.r});R++;
   var mx=[],cc={};D.n.forEach(function(n){if(n.k==='h')return;var k=n.r+','+n.c;cc[k]=(cc[k]||0)+1;mx[n.c]=Math.max(mx[n.c]||1,cc[k])});
-  var tc=[],tw=0;for(var q=0;q<N;q++){var m=mx[q]||1;var w=m>1?(m*250+(m-1)*14+64):CW;tw+=w;tc.push('minmax('+w+'px,1fr)')}
+  var tc=[],tw=0,W0=CW;for(var q=0;q<N;q++){var m=mx[q]||1;W0=Math.max(W0,m>1?(m*175+(m-1)*14+64):CW)}for(var q=0;q<N;q++){tw+=W0;tc.push('minmax('+W0+'px,1fr)')}
   var h='<div class="fz-g" style="grid-template-columns:'+tc.join(' ')+'">';
   for(var c=0;c<N;c++)h+='<div class="fz-col" style="grid-column:'+(c+1)+';grid-row:1/span '+R+'"></div>';
   var cells={};
@@ -2458,11 +2458,15 @@ function route(fx){
       else{pl_.t='far';pl_.g='g'+(right?d.c:d.c+1)}
     }
     if(pl_.g)gcount[pl_.g]=(gcount[pl_.g]||0);E.push(pl_)});
-  var gi={};
-  E.forEach(function(p){if(p.g){p.k=gi[p.g]=(gi[p.g]==null?0:gi[p.g]+1)}});
-  E.forEach(function(p){if(p.g)p.n=gi[p.g]+1});
-  function gx(p){var k=p.g;if(k[0]==='i'){var c=cols[+k.slice(1)];return c.r-14-p.k*7}
-    var c=+k.slice(1),base=c<N?(c===0?cols[0].l:(cols[c-1].r+cols[c].l)/2):cols[N-1].r;return base+(p.k-(p.n-1)/2)*7}
+  /* lane allocation: edges to the same target share a lane; non-overlapping spans reuse lanes */
+  function span(p){var s=p.s,d=p.d;var a=s.cy,b=d.cy;if(p.t==='far'){var down=d.rw>=s.rw;a=down?rowB[s.rw]+RG/2-4:rowT[s.rw]-RG/2+4}return[Math.min(a,b),Math.max(a,b)]}
+  var grp={};E.forEach(function(p){if(!p.g)return;var k=p.g+'|'+p.e[1],sp=span(p),o=grp[k];if(!o)grp[k]=o={g:p.g,a:sp[0],b:sp[1],m:[]};else{o.a=Math.min(o.a,sp[0]);o.b=Math.max(o.b,sp[1])}o.m.push(p)});
+  var byG={};Object.keys(grp).forEach(function(k){(byG[grp[k].g]=byG[grp[k].g]||[]).push(grp[k])});
+  Object.keys(byG).forEach(function(g){var L=byG[g].sort(function(x,y){return x.a-y.a}),ends=[];
+    L.forEach(function(o){var k=0;while(k<ends.length&&ends[k]>o.a-8)k++;ends[k]=o.b;o.m.forEach(function(p){p.k=k})});
+    byG[g].n=ends.length;L.forEach(function(o){o.m.forEach(function(p){p.n=ends.length})})});
+  function gx(p){var k=p.g;if(k[0]==='i'){var c=cols[+k.slice(1)];return c.r-14-p.k*8}
+    var c=+k.slice(1),base=c<N?(c===0?cols[0].l:(cols[c-1].r+cols[c].l)/2):cols[N-1].r;return base+(p.k-(p.n-1)/2)*8}
   var out=[];
   E.forEach(function(p){
     var s=p.s,d=p.d,e=p.e,P,att=e[3]==='a';
