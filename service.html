@@ -4,7 +4,7 @@
 <title>Standard Operating Procedures - Service</title>
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/vns7vxb.css"><link rel="stylesheet" href="https://use.typekit.net/fib6gdl.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap">
 <style>
 /* ==========================================================================
    JSW HR Operations Manual — app shell
@@ -2157,6 +2157,12 @@ body .jx-kicker,body .jx-kicker span{font-size:12.5px}body .jx-pager-k{font-size
 }
 @keyframes fzLit{from{opacity:.2}}
 @keyframes fzDraw{from{stroke-dashoffset:1;opacity:.1}}
+
+/* ---- notifications read in italics, never bold ---- */
+.fz-b.k-n .fz-nh,.fz-b.k-n .fz-nh b,.fz-b.k-n .fz-t,.fz-b.k-n .fz-t b,
+.st-nf .ntf-h,.st-nf>span:last-child,
+.nfr h3,.nfr h3 b,.nfr h3 .sep,.nfr p,.nfr p b,.nfr-b ul,.nfr-b ul b{font-style:italic;font-weight:400}
+.fz-b.k-n .fz-nh,.fz-b.k-n .fz-nh b,.st-nf .ntf-h,.nfr h3,.nfr h3 b{font-weight:500;letter-spacing:0}
 /* ---- Complete Process Pathway (home) ---- */
 .pp{margin:30px 0 6px;position:relative}
 .pp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 14px}
