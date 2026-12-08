@@ -2203,6 +2203,9 @@ body .jx-kicker,body .jx-kicker span{font-size:12.5px}body .jx-pager-k{font-size
 .fz-c.hc.mid{padding:0 32px 22px}.fz-c.mid .fz-b{border-radius:11px}
 .fz-b.k-n .fz-m{margin:0;padding:9px 12px 0}
 .kbar.is-none [data-kb='1'],.kbar.is-none [data-kb='-1']{display:none}.kbar.is-none .kbar-n{padding:0 10px;font-weight:500}
+/* r15: process triggers, one per line with a gap */
+.tg2{gap:16px}.tg2 .tgi{padding:14px 16px}.tg2 .tgi b{margin-bottom:4px}
+.fz-cp.trg{text-align:left;color:var(--jx-text);margin-bottom:14px}.trg-h,.trg-i{display:block}.trg-i{margin-top:10px}.trg b{color:var(--jx-ink);font-weight:700}
 /* ---- Complete Process Pathway (home) ---- */
 .pp{margin:30px 0 6px;position:relative}
 .pp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 14px}
@@ -2831,10 +2834,16 @@ function nodeHtml(n,fid,st){st=st||'';
   if(n.m)a+=' data-nums="'+esc(n.m.join(' '))+'"';
   var tg='',cpt='',cpb='';
   (n.tg||[]).forEach(function(t){tg+='<span class="fz-tg '+t[0]+'">'+t[1]+'</span>'});
-  (n.cp||[]).forEach(function(t){var s='<div class="fz-cp">'+t[1]+'</div>';if(t[0]==='t')cpt+=s;else cpb+=s});
+  (n.cp||[]).forEach(function(t){var s=trigs(t[1])||'<div class="fz-cp">'+t[1]+'</div>';if(t[0]==='t')cpt+=s;else cpb+=s});
   var m=n.m?'<span class="fz-m">'+n.m.map(function(x){return '<i>'+esc(x)+'</i>'}).join('')+'</span>':'';
   var inner=(k==='n'&&n.nh?'<span class="fz-nh">'+n.nh+'</span>':'')+m+'<div class="fz-t">'+n.h+'</div>';
   return '<div class="fz-n n-'+k+(n.iso?' iso':'')+'" data-i="'+n.i+'"'+a+st+'>'+cpt+'<div class="fz-b k-'+k+'">'+(tg?'<div class="fz-tgs">'+tg+'</div>':'')+inner+'</div>'+cpb+'</div>';
+}
+/* "Process Triggers: A – text. B – text." : one line per trigger, name in bold, same words */
+function trigs(h){
+  var m=/^<span class="ln">(Process Triggers?:) (.*)<\/span>$/.exec(h);if(!m)return '';
+  var L=m[2].replace(/\. (?=[A-Z][^.]*? – )/g,'.\n').split('\n');
+  return '<div class="fz-cp trg"><b class="trg-h">'+m[1]+'</b> '+L.map(function(x){return '<span class="trg-i">'+x.replace(/^(.*?)( – )/,'<b>$1</b>$2')+'</span>'}).join(' ')+'</div>';
 }
 function pos(el,root){var x=0,y=0;while(el&&el!==root){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{l:x,t:y}}
 function rd(P,r){var d='M'+P[0][0]+' '+P[0][1];for(var i=1;i<P.length;i++){var a=P[i-1],c=P[i],n=P[i+1];if(!n){d+=' L'+c[0]+' '+c[1];break}
@@ -2957,6 +2966,9 @@ var $=function(s,r){return (r||D).querySelector(s)},$$=function(s,r){return Arra
 var views={home:$('#jxHome')},view=$('#jxView'),CH={};
 $$('article.jx-chapter[data-ch]').forEach(function(a){views[a.dataset.ch]=a});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* overview triggers written "Name - text": name on its own line, like the other chapters */
+$$('.tgi>span:first-child').forEach(function(s){var t=s.firstChild,m=t&&t.nodeType===3&&/^(.{2,60}?)( - )(?=\S)/.exec(t.data);if(!m)return;
+  var b=D.createElement('b'),i=D.createElement('i');b.textContent=m[1];i.className='sep';i.textContent=m[2];t.data=t.data.slice(m[0].length);s.before(b,i)});
 function txt(h){var d=D.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()}
 
 /* ---------- routing: #/ (home) and #chN[/section] ---------- */
