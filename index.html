@@ -1146,6 +1146,9 @@ kbd{
 .list-clean li::before{content:'●';position:absolute;left:0;top:-.05em;font-size:8px;line-height:1.9;color:var(--hr-gold);font-weight:700;padding-top:.45em}
 .list-clean .list-clean{margin-top:10px}
 .list-clean .list-clean li::before{content:'—';font-size:inherit;line-height:inherit;top:0;padding-top:0;color:var(--jx-muted)}
+/* plain nested list: drop the native marker (Safari ignores ::marker{content:none}), one hollow dot like .st dd p.l1 */
+.list-clean li>ul:not(.list-clean){list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.list-clean li>ul:not(.list-clean)>li::before{content:'';box-sizing:border-box;width:6px;height:6px;padding:0;border:1.3px solid var(--jx-ink);border-radius:50%;left:2px;top:10px;font-size:0;line-height:0}
 
 /* overview: rows separated by hairline rules, no floating cards */
 .ov{display:block;margin-top:14px}
