@@ -3721,7 +3721,7 @@ function paint(e){
   if(k==='drive'){
     var top=r.top+scrollY,a=top-vh*.92,b=Math.min(top-vh*.12,R.scrollHeight-vh-4),goal=still?.8:clamp((scrollY-a)/Math.max(1,b-a)),cur=e._d===undefined?(still?goal:0):e._d;
     cur+=(goal-cur)*(still?1:.075);if(Math.abs(goal-cur)<.0006)cur=goal;else more=true;e._d=cur;
-    var c=e.querySelector('.pv-car'),w=c.offsetWidth,stop=r.width*(e.classList.contains('pv-day')?.93:.74),nb=e.nextElementSibling&&e.nextElementSibling.classList.contains('jx-pager')&&e.nextElementSibling.querySelector('.jx-pager-next');if(nb){var q=nb.getBoundingClientRect();if(q.width&&q.right-r.left>w*1.15)stop=q.right-r.left}var x=-w*1.05+cur*(stop+w*.05);
+    var c=e.querySelector('.pv-car'),w=c.offsetWidth,stop=r.width*.93;var x=-w*1.05+cur*(stop+w*.05);
     e.style.setProperty('--d',cur);e.style.setProperty('--cx',x.toFixed(1)+'px');
     e.style.setProperty('--rot',((x+r.width*.1*cur)/(w*.081)*57.3).toFixed(1)+'deg');return more}
   if(still)return false;
