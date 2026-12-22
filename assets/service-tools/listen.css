@@ -1,0 +1,19 @@
+.ls{position:fixed;inset:0 0 auto 0;z-index:9;background:#111113;color:#fff;font-size:14px;line-height:1.3;font-size-adjust:none;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
+.ls button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.ls button:focus-visible,.ls-b:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ls-r{display:flex;align-items:center;gap:14px;max-width:1100px;margin:0 auto;padding:10px 20px}
+.ls-c{display:flex;align-items:center;gap:4px}
+.ls-c button{width:36px;height:36px;border-radius:50%}.ls-c button:hover{background:#2c2c30}
+.ls-c .ls-p{width:44px;height:44px;background:#fff;color:#111113}.ls-c .ls-p:hover{background:#e7e7e7}
+.ls svg{width:20px;height:20px;fill:currentColor;display:block}
+.ls-t{flex:1;min-width:0}.ls-t b,.ls-t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ls-t b{font-weight:600;font-size:15px}.ls-t span{color:#c9c9ce;font-size:13px;margin-top:2px}
+.ls-n{color:#c9c9ce;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ls-s{display:flex;background:#2c2c30;border-radius:10px;padding:3px}
+.ls-s button{min-width:44px;height:30px;padding:0 6px;border-radius:8px;font-size:13px;color:#dcdce0;text-align:center}.ls-s button[aria-pressed=true]{background:#fff;color:#111113;font-weight:600}
+.ls-g{height:3px;background:#2c2c30}.ls-g i{display:block;height:100%;width:0;background:#fff}
+.ls-e{background:#f2f2f2;color:#393939;font-size:12.5px;text-align:center;padding:5px 16px}
+.ls-b{all:unset;display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;background:#111113;color:#fff;cursor:pointer;vertical-align:-4px;-webkit-print-color-adjust:exact}
+.ls-b svg{width:11px;height:11px;fill:currentColor}.ls-b:hover{background:#4a4a50}
+p.ls-on{background:#ffe9a8;box-shadow:0 0 0 4px #ffe9a8;border-radius:2px}
+@media(max-width:640px){.ls-r{flex-wrap:wrap;gap:8px 10px;padding:8px 12px}.ls-n{display:none}.ls-s{width:100%;box-sizing:border-box}.ls-s button{flex:1;min-width:0}.ls-e{font-size:11.5px}}
+@media print{.ls,.ls-b{display:none!important}body{padding-top:0!important}p.ls-on{background:none;box-shadow:none}}
