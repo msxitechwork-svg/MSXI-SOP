@@ -3624,4 +3624,42 @@ D.querySelectorAll('.jx-chapter').forEach(link);
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1||n.nodeType===3)link(n)})})}).observe(D.body,{childList:true,subtree:true});
 })();
 </script>
+<style id="c39-css">
+.jx-nav-sub2{display:flex;gap:8px;align-items:baseline;width:100%;border:0;background:none;text-align:left;cursor:pointer;font:inherit;font-size:12.5px;line-height:1.35;padding:6px 12px 6px 76px;color:#666;border-radius:8px}
+.jx-nav-sub2::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45;transform:translateY(-2px)}
+.jx-nav-sub2:hover{color:#111;background:rgba(0,0,0,.05)}
+.jx-nav-sub2.is-on{color:#111;font-weight:700}
+.jx-nav-sub2.is-on::before{opacity:1}
+</style>
+<script id="c39-js">
+(function(){
+  var D=document,items=[];
+  D.querySelectorAll('.jx-nav-sub[data-sec]').forEach(function(sub){
+    var sec=D.getElementById(sub.dataset.go+'-'+sub.dataset.sec);if(!sec)return;
+    var tabs=sec.querySelectorAll('.tabx-bar button');if(tabs.length<2)return;
+    var last=sub;
+    tabs.forEach(function(tab){
+      var b=D.createElement('button');b.type='button';b.className='jx-nav-sub2';
+      b.textContent=(tab.querySelector('span')||tab).textContent;
+      b.addEventListener('click',function(){
+        sub.click();
+        setTimeout(function(){
+          tab.click();sync();
+          var pan=tab.closest('.tabx').querySelector('.tabx-pan'),r=pan.getBoundingClientRect();
+          if(r.top>innerHeight*.6||r.top<0)scrollBy({top:r.top-innerHeight*.35,behavior:'smooth'});
+        },350);
+      });
+      last.after(b);last=b;items.push({b:b,tab:tab,sub:sub});
+    });
+  });
+  function sync(){items.forEach(function(i){
+    var on=/(^| )(is-page|is-on|is-active|active)( |$)/.test(i.sub.className)&&i.tab.classList.contains('is-on')
+      &&!!i.tab.closest('.tabx').querySelector('.tp.is-on');
+    if(i.b.classList.contains('is-on')!==on)i.b.classList.toggle('is-on',on);
+  })}
+  var mo=new MutationObserver(sync);
+  items.forEach(function(i){mo.observe(i.sub,{attributes:true});mo.observe(i.tab,{attributes:true})});
+  sync();
+})();
+</script>
 </body></html>
