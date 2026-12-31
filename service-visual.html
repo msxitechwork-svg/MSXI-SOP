@@ -2586,10 +2586,6 @@ svg.xp-i path{stroke-dasharray:1;stroke-dashoffset:0}
 @media (max-width:1399px){.xp-rail{display:none}}
 
 /* ---- cursor halo (mouse only) ---- */
-.xp-cur{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;pointer-events:none;z-index:2147483000;
-  border:1.5px solid var(--xp-g);opacity:0;transition:opacity .3s,width .3s var(--xp-ease),height .3s var(--xp-ease),margin .3s var(--xp-ease),background .3s}
-.xp-cur.is-on{opacity:.85}
-.xp-cur.is-hot{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(217,182,106,.10)}
 
 @keyframes xpPane{from{opacity:0;transform:translateY(10px)}}
 @media (max-width:560px){.xp-htabs{width:100%}.xp-htabs button{flex:1;justify-content:center;padding:10px 10px;font-size:13px}}
@@ -2632,11 +2628,11 @@ svg.xp-i path{stroke-dasharray:1;stroke-dashoffset:0}
   .xp-badge .xp-orbit,.xp-badge::after,.jx-pager-next svg,#jxView .v7-mk-dot,.xp-wm,.jx-h1,.xp-pill,.xp-q{animation:none !important}
   .jx-hero-word > span{animation:none !important}
   svg.xp-i path{animation:none !important}
-  .xp-net,.xp-cur{display:none}
+  .xp-net{display:none}
 }
 @media print{
   html.xp #jxView .xp-pre{opacity:1 !important;transform:none !important}
-  .xp-rail,.xp-cur,.xp-net,.xp-spot,.xp-band,.xp-wm,.xp-badge .xp-orbit{display:none !important}
+  .xp-rail,.xp-net,.xp-spot,.xp-band,.xp-wm,.xp-badge .xp-orbit{display:none !important}
 }
 
 /* ---- SOP additions ---- */
@@ -3797,15 +3793,6 @@ function buildRail(){rail.innerHTML='';
   rail.classList.add('is-on');paintRail()}
 addEventListener('hashchange',function(){setTimeout(buildRail,80)});setTimeout(buildRail,300);
 
-/* 8. cursor halo */
-if(FINE&&!RM){var cur=D.createElement('div');cur.className='xp-cur';cur.setAttribute('aria-hidden','true');D.body.appendChild(cur);
-  var tx=0,ty=0,cx2=0,cy2=0,moving=false;
-  D.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;cur.classList.add('is-on');
-    cur.classList.toggle('is-hot',!!(e.target.closest&&e.target.closest('a,button,[role=button],summary,'+SPOT)));
-    if(!moving){moving=true;requestAnimationFrame(loop)}},{passive:true});
-  D.documentElement.addEventListener('mouseleave',function(){cur.classList.remove('is-on')});
-  function loop(){cx2+=(tx-cx2)*.22;cy2+=(ty-cy2)*.22;cur.style.transform='translate('+cx2.toFixed(1)+'px,'+cy2.toFixed(1)+'px)';
-    if(Math.abs(tx-cx2)>.3||Math.abs(ty-cy2)>.3)requestAnimationFrame(loop);else moving=false}}
 }catch(err){if(window.console)console.warn('[xp] layer disabled:',err);try{document.documentElement.classList.remove('xp')}catch(e){}}
 })();
 </script><style>
